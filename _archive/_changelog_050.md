@@ -1,0 +1,20 @@
+## 0.5.0 — 2026-11-15 (A7: layout re-engineer + Console look)
+- **Console is the new default look:** dark, squared and dense. Each output card's left edge is a meter showing how full that field is against Suno's limit (Lyrics, Style, Exclude, Title). It turns red over the limit, and the jump-rail chips carry the same meter. Card titles are labeled CH 01–08, sliders are ticked faders, and the loading bars are segmented. Empty Forge shows every field's limit at zero.
+- **Your old look is one click away.** Graphite, Paper and Kammer are unchanged in Theme Studio, plus two new presets, **Libretto** (warm paper, typeset lyrics with line numbers) and **Cabinet** (indigo + brass specimen labels). If you were on the untouched built-in Graphite, Forge switched you to Console once. Custom themes are left alone.
+- **Theme Studio → Look → Layout skin** (Console · Classic · Libretto · Cabinet) applies any skin on top of any colors.
+- **The layout adapts to window width:**
+  - **1480 px and wider:** all three panels side by side.
+  - **1180–1479 px:** the inspector folds to an icon strip with counts and slides in over the output.
+  - **860–1179 px:** both side panels are strips.
+  - **Under 860 px:** bottom tabs (Source · Output · Inspector · Commands) with bottom sheets.
+- **Top bar:** Analyze, Next-field copy and Ctrl+K never leave. Everything else folds into **⋯** one item at a time and comes back as soon as there's room.
+- **Ctrl+K command palette:** jump to a card, copy a field (**Shift+↵** copies instead of jumping), run any action, switch look, open a setting or a saved song.
+- **Focus mode:** **F** (or the ⛶ on a card) shows one card. **[ ]** move between cards and **Esc** returns to the same card.
+- The jump rail highlights the card you're reading. Cards collapse with their chevron, and Forge remembers that per card.
+- **Ctrl+[ / Ctrl+]** fold a docked panel to its strip and dock it again. Where a panel can't dock, they open and close its slide-over.
+- Verified in headless Chrome:
+  - 4 looks × 16 widths: 0 overflow
+  - 125% DPI: 0 overflow
+  - 22/22 interaction checks
+  - Analyze without Ollama falls back to rule-based results
+  - 0 page errors

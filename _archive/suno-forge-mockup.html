@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="graphite">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suno Forge — Layout Mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS (role-named) ============ */
+:root{
+  --font-display:"Fraunces", "Iowan Old Style", Georgia, serif;
+  --font-ui:"Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --fs-base:14px;
+  --fs-xs:11px; --fs-sm:12.5px; --fs-md:14px; --fs-lg:16px; --fs-xl:20px; --fs-display:34px;
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:24px; --sp-6:32px; --sp-7:48px;
+  --r-panel:12px; --r-card:12px; --r-control:7px; --r-pill:999px;
+  --dur-fast:140ms; --dur-base:240ms; --dur-slow:320ms;
+  --ease-out:cubic-bezier(.32,.72,0,1);
+  --ease-spring:cubic-bezier(.34,1.36,.64,1);
+  --z-dock:10; --z-toolbar:20; --z-popover:40; --z-drawer:50; --z-modal:60; --z-toast:70; --z-splash:90;
+  --left-w:340px; --right-w:372px;
+}
+[data-theme="graphite"]{
+  --bg:#111113; --surface-sunken:#0b0b0d; --surface-base:#17171a; --surface-raised:#1e1e22; --surface-overlay:#27272c;
+  --hairline:rgba(255,255,255,.075); --hairline-strong:rgba(255,255,255,.14);
+  --text-1:#f3f1ed; --text-2:#a9a6a1; --text-3:#8e8b85;
+  --accent:#3FC1B0; --on-accent:#05201c;
+  --ok:#8BCB6B; --warn:#E9B949; --danger:#F2665A;
+  --shadow-1:0 1px 0 rgba(255,255,255,.03) inset, 0 1px 2px rgba(0,0,0,.4), 0 6px 18px rgba(0,0,0,.25);
+  --shadow-2:0 1px 0 rgba(255,255,255,.05) inset, 0 12px 40px rgba(0,0,0,.5), 0 2px 8px rgba(0,0,0,.35);
+  --vibrancy:rgba(23,23,26,.82);
+}
+[data-theme="paper"]{
+  --bg:#e9e7e2; --surface-sunken:#f6f5f1; --surface-base:#f2f0eb; --surface-raised:#ffffff; --surface-overlay:#ffffff;
+  --hairline:rgba(0,0,0,.08); --hairline-strong:rgba(0,0,0,.15);
+  --text-1:#1c1b19; --text-2:#5b5853; --text-3:#6f6c66;
+  --accent:#0b7366; --on-accent:#ffffff;
+  --ok:#3d7f2b; --warn:#8a6400; --danger:#b8322a;
+  --shadow-1:0 1px 2px rgba(0,0,0,.06), 0 6px 18px rgba(0,0,0,.06);
+  --shadow-2:0 12px 40px rgba(0,0,0,.16), 0 2px 8px rgba(0,0,0,.08);
+  --vibrancy:rgba(242,240,235,.85);
+}
+[data-theme="kammer"]{
+  --bg:#110c0a; --surface-sunken:#0b0806; --surface-base:#18120f; --surface-raised:#201814; --surface-overlay:#2a1f1a;
+  --hairline:rgba(239,227,207,.08); --hairline-strong:rgba(239,227,207,.15);
+  --text-1:#efe3cf; --text-2:#b9aa92; --text-3:#968775;
+  --accent:#C9A45C; --on-accent:#1c1408;
+  --ok:#a3c46e; --warn:#e3b553; --danger:#e3684f;
+  --shadow-1:0 1px 0 rgba(255,240,210,.03) inset, 0 1px 2px rgba(0,0,0,.5), 0 6px 18px rgba(0,0,0,.3);
+  --shadow-2:0 12px 40px rgba(0,0,0,.55), 0 2px 8px rgba(0,0,0,.4);
+  --vibrancy:rgba(24,18,15,.85);
+}
+:root{
+  --accent-soft:color-mix(in oklab, var(--accent) 15%, transparent);
+  --accent-line:color-mix(in oklab, var(--accent) 45%, transparent);
+  --warn-soft:color-mix(in oklab, var(--warn) 14%, transparent);
+  --danger-soft:color-mix(in oklab, var(--danger) 14%, transparent);
+  --ok-soft:color-mix(in oklab, var(--ok) 14%, transparent);
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--text-1);font:400 var(--fs-base)/1.5 var(--font-ui);
+  font-feature-settings:"cv11","ss01";-webkit-font-smoothing:antialiased;overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+::selection{background:var(--accent-soft)}
+svg.i{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+svg.i.sm{width:14px;height:14px}
+
+/* ============ SHELL ============ */
+.app{display:grid;height:100vh;grid-template-rows:52px 1fr 28px;grid-template-columns:var(--left-w) 1fr var(--right-w);
+  grid-template-areas:"tb tb tb" "left canvas right" "sb sb sb";transition:grid-template-columns var(--dur-base) var(--ease-out)}
+.app.dragging{transition:none}
+.app.left-collapsed{--left-w:0px}.app.right-collapsed{--right-w:0px}
+
+/* toolbar */
+.toolbar{grid-area:tb;display:flex;align-items:center;gap:var(--sp-3);padding:0 var(--sp-3) 0 var(--sp-4);
+  background:var(--vibrancy);backdrop-filter:saturate(1.4) blur(18px);border-bottom:1px solid var(--hairline);z-index:var(--z-toolbar);position:relative}
+.wordmark{display:flex;align-items:baseline;gap:8px;margin-right:var(--sp-2);user-select:none}
+.wordmark b{font:600 19px/1 var(--font-display);letter-spacing:-.01em;font-variation-settings:"opsz" 72}
+.wordmark span{font:500 var(--fs-xs)/1 var(--font-ui);color:var(--text-3);letter-spacing:.08em;text-transform:uppercase}
+.tb-sep{width:1px;height:22px;background:var(--hairline-strong)}
+.tb-spacer{flex:1}
+.btn{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 12px;border-radius:var(--r-control);border:1px solid var(--hairline-strong);
+  background:var(--surface-raised);color:var(--text-1);font-weight:500;font-size:var(--fs-sm);cursor:pointer;white-space:nowrap;
+  transition:background var(--dur-fast),border-color var(--dur-fast),transform var(--dur-fast) var(--ease-spring)}
+.btn:hover{background:var(--surface-overlay);border-color:color-mix(in oklab,var(--text-1) 22%,transparent)}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--accent);border-color:transparent;color:var(--on-accent);font-weight:600}
+.btn.primary:hover{background:color-mix(in oklab,var(--accent) 88%,white)}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--text-2)}
+.btn.ghost:hover{background:var(--surface-raised);color:var(--text-1)}
+.btn.icon{width:30px;padding:0;justify-content:center}
+.btn[disabled]{opacity:.42;pointer-events:none}
+kbd{font:500 10.5px/1 var(--font-ui);padding:3px 5px;border-radius:4px;border:1px solid var(--hairline-strong);color:var(--text-3);background:var(--surface-sunken)}
+.btn.primary kbd{background:color-mix(in oklab,var(--on-accent) 14%,transparent);border-color:color-mix(in oklab,var(--on-accent) 25%,transparent);color:var(--on-accent)}
+
+.seg{display:inline-flex;padding:2px;border-radius:8px;background:var(--surface-sunken);border:1px solid var(--hairline)}
+.seg button{height:24px;padding:0 10px;border:0;border-radius:6px;background:transparent;color:var(--text-2);font-size:var(--fs-sm);font-weight:500;cursor:pointer;transition:background var(--dur-fast),color var(--dur-fast)}
+.seg button:hover{color:var(--text-1)}
+.seg button[aria-pressed="true"]{background:var(--surface-overlay);color:var(--text-1);box-shadow:0 1px 2px rgba(0,0,0,.25),0 0 0 1px var(--hairline-strong)}
+.seg-label{font-size:var(--fs-xs);color:var(--text-3);text-transform:uppercase;letter-spacing:.07em;font-weight:600;margin-right:6px}
+
+.pill{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 10px 0 9px;border-radius:var(--r-pill);border:1px solid var(--hairline-strong);
+  background:var(--surface-raised);font-size:var(--fs-sm);cursor:pointer;position:relative}
+.pill:hover{background:var(--surface-overlay)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px var(--ok-soft)}
+.dot.warn{background:var(--warn);box-shadow:0 0 0 3px var(--warn-soft)}
+.dot.danger{background:var(--danger);box-shadow:0 0 0 3px var(--danger-soft)}
+.dot.busy{animation:pulse 1.1s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+.pill .meta{color:var(--text-3)}
+
+/* docks */
+.dock{background:var(--surface-base);overflow:hidden;position:relative;z-index:var(--z-dock);display:flex;flex-direction:column;min-width:0}
+.dock.left{grid-area:left;border-right:1px solid var(--hairline)}
+.dock.right{grid-area:right;border-left:1px solid var(--hairline)}
+.dock-inner{display:flex;flex-direction:column;height:100%;min-width:260px}
+.dock-head{display:flex;align-items:center;gap:var(--sp-2);height:44px;padding:0 var(--sp-3) 0 var(--sp-4);border-bottom:1px solid var(--hairline);flex:none}
+.dock-title{font:600 var(--fs-xs)/1 var(--font-ui);text-transform:uppercase;letter-spacing:.09em;color:var(--text-2)}
+.dock-body{flex:1;overflow:auto;padding:var(--sp-4)}
+.resizer{position:absolute;top:0;bottom:0;width:7px;cursor:col-resize;z-index:5}
+.dock.left .resizer{right:-4px}.dock.right .resizer{left:-4px}
+.resizer::after{content:"";position:absolute;top:0;bottom:0;left:3px;width:1px;background:transparent;transition:background var(--dur-fast)}
+.resizer:hover::after,.app.dragging .resizer::after{background:var(--accent)}
+
+/* source dock */
+.field-label{display:flex;align-items:center;justify-content:space-between;font-size:var(--fs-xs);font-weight:600;color:var(--text-2);text-transform:uppercase;letter-spacing:.07em;margin:0 0 6px}
+.field-label .num{font-weight:500;text-transform:none;letter-spacing:0;color:var(--text-3)}
+.well{width:100%;background:var(--surface-sunken);border:1px solid var(--hairline);border-radius:9px;padding:10px 12px;resize:none;outline:none;
+  transition:border-color var(--dur-fast),box-shadow var(--dur-fast)}
+.well:focus{border-color:var(--accent-line);box-shadow:0 0 0 3px var(--accent-soft)}
+.well::placeholder{color:var(--text-3)}
+textarea.lyrics-in{min-height:200px;height:calc(100vh - 600px);font-size:13.5px;line-height:1.65}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:var(--r-pill);background:var(--surface-raised);border:1px solid var(--hairline-strong);font-size:var(--fs-sm);color:var(--text-1)}
+.chip .x{opacity:.5;cursor:pointer;display:inline-flex}
+.chip .x:hover{opacity:1}
+.chip.add{color:var(--text-3);border-style:dashed;background:transparent;cursor:pointer}
+.stack{display:flex;flex-direction:column;gap:var(--sp-4)}
+.src-foot{flex:none;border-top:1px solid var(--hairline);padding:10px var(--sp-4);display:flex;gap:var(--sp-4);font-size:var(--fs-sm);color:var(--text-3)}
+.src-foot b{color:var(--text-1);font-weight:600}
+
+/* canvas */
+.canvas{grid-area:canvas;overflow:auto;position:relative;scroll-behavior:smooth;container-type:inline-size}
+.canvas-inner{max-width:880px;margin:0 auto;padding:var(--sp-4) var(--sp-5) var(--sp-7)}
+.rail{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:6px;padding:10px 0 12px;margin-bottom:var(--sp-2);
+  background:linear-gradient(var(--bg) 78%, transparent)}
+.rail a{display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 11px;border-radius:var(--r-pill);font-size:var(--fs-sm);color:var(--text-2);
+  text-decoration:none;border:1px solid var(--hairline);background:var(--surface-base);transition:all var(--dur-fast)}
+.rail a:hover{color:var(--text-1);border-color:var(--hairline-strong)}
+.rail a .rd{width:6px;height:6px;border-radius:50%;background:var(--ok)}
+.rail a .rd.warn{background:var(--warn)}.rail a .rd.off{background:var(--text-3)}
+.rail .spacer{flex:1}
+
+.grid2{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-4)}
+@container (min-width:1000px){.grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.card{background:var(--surface-raised);border:1px solid var(--hairline);border-radius:var(--r-card);box-shadow:var(--shadow-1);margin-bottom:var(--sp-4);
+  scroll-margin-top:60px;animation:rise var(--dur-slow) var(--ease-out) both}
+.grid2 .card{margin-bottom:0}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card-head{display:flex;align-items:center;gap:var(--sp-2);padding:12px 12px 10px 16px}
+.card-title{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
+.card-title h3{margin:0;font:600 16px/1.2 var(--font-display);letter-spacing:-.005em;font-variation-settings:"opsz" 24}
+.card-title small{font-size:var(--fs-sm);color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meter{display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-size:var(--fs-xs);color:var(--text-3);margin-right:4px}
+.meter .bar{width:72px;height:3px;border-radius:2px;background:var(--hairline-strong);overflow:hidden}
+.meter .bar i{display:block;height:100%;background:var(--accent);border-radius:2px;transition:width var(--dur-base) var(--ease-out)}
+.meter.warn .bar i{background:var(--warn)}.meter.warn{color:var(--warn)}
+.copy{position:relative}
+.copy.done{background:var(--accent);color:var(--on-accent);border-color:transparent}
+.card-body{padding:0 16px 16px}
+.editable{background:var(--surface-sunken);border:1px solid var(--hairline);border-radius:9px;padding:11px 13px;outline:none;min-height:42px;
+  transition:border-color var(--dur-fast),box-shadow var(--dur-fast);white-space:pre-wrap;word-break:break-word}
+.editable:focus{border-color:var(--accent-line);box-shadow:0 0 0 3px var(--accent-soft)}
+.title-out{font:600 22px/1.25 var(--font-display);letter-spacing:-.01em;font-variation-settings:"opsz" 48}
+.alts{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.alts button{height:24px;padding:0 9px;border-radius:var(--r-pill);border:1px dashed var(--hairline-strong);background:transparent;color:var(--text-2);font-size:var(--fs-sm);cursor:pointer}
+.alts button:hover{color:var(--text-1);border-style:solid}
+.slots{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.slot{display:inline-flex;align-items:stretch;height:24px;border-radius:6px;overflow:hidden;border:1px solid var(--hairline-strong);font-size:var(--fs-sm)}
+.slot em{font-style:normal;font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:0 7px;display:flex;align-items:center;background:var(--surface-overlay);color:var(--text-3)}
+.slot span{padding:0 8px;display:flex;align-items:center;color:var(--text-1)}
+.note{display:flex;gap:8px;align-items:flex-start;margin-top:10px;font-size:var(--fs-sm);color:var(--text-2)}
+.note svg{margin-top:2px;color:var(--text-3)}
+
+.lyrics-out{font-size:14px;line-height:1.7;padding:12px 14px;max-height:min(52vh,560px);overflow:auto}
+.lyrics-out .ln{display:block}
+.lyrics-out .mt{color:var(--accent);font-weight:600;font-size:13px;letter-spacing:.01em}
+.lyrics-out .mt.sec{margin-top:10px}
+.lyrics-out .ln:first-child.mt{margin-top:0}
+.lyrics-out .chg{background:var(--accent-soft);border-radius:3px;box-shadow:0 0 0 2px var(--accent-soft)}
+.lyrics-out .rf{border-bottom:1.5px dotted var(--accent);padding-bottom:1px}
+.lyrics-out .rf::after{content:"REF";font:700 9px/1 var(--font-ui);letter-spacing:.08em;margin-left:8px;padding:2px 4px;border-radius:3px;background:var(--surface-overlay);color:var(--text-3);vertical-align:2px}
+.slot.ref{border-style:dashed;border-color:var(--accent-line)}
+.slot.ref em{background:var(--accent-soft);color:var(--accent)}
+.guard{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:var(--fs-sm);color:var(--text-2)}
+.guard b{font-weight:600;color:var(--text-1)}
+.guard .lnk{margin-left:auto;background:none;border:0;color:var(--accent);cursor:pointer;font-size:var(--fs-sm);padding:0}
+.refs{display:flex;flex-direction:column;gap:6px}
+.ref{display:flex;align-items:center;gap:8px;height:34px;padding:0 6px 0 10px;border-radius:8px;background:var(--surface-raised);border:1px solid var(--hairline-strong)}
+.ref b{font-weight:500;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rk{font-size:9.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:2px 5px;border-radius:4px;background:var(--accent-soft);color:var(--accent)}
+.rk.sty{background:var(--surface-overlay);color:var(--text-2)}
+.ref .pct{font-size:var(--fs-sm);color:var(--text-2);font-weight:600;min-width:34px;text-align:right}
+.ref .x{display:inline-flex;opacity:.5;cursor:pointer;padding:4px}.ref .x:hover{opacity:1}
+.blend{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;font-size:11.5px;color:var(--text-3);margin-top:2px}
+.ref-add{height:32px;padding:0 10px;font-size:13px}
+.rhead{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.rhead h4{margin:0;font:600 17px/1.2 var(--font-display);flex:1}
+.rmeta{font-size:11.5px;color:var(--text-3);display:flex;align-items:center;gap:6px;margin-bottom:10px}
+.rmeta.model{color:var(--accent)}
+.trait{padding:10px 0;border-top:1px solid var(--hairline)}
+.trait-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+.trait-top span{font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3)}
+.trait p{margin:0;font-size:var(--fs-sm);color:var(--text-1);outline:none;border-radius:4px}
+.trait p:focus{box-shadow:0 0 0 2px var(--accent-soft)}
+.trait.off p{color:var(--text-3);text-decoration:line-through}
+.seg.xs button{height:20px;padding:0 7px;font-size:11px}
+.refblock{padding:12px;border-radius:10px;background:var(--surface-raised);border:1px solid var(--hairline);margin-bottom:10px}
+.refblock .trait:first-of-type{border-top:0}
+.pending{padding:12px;border-radius:10px;border:1px dashed var(--hairline-strong);margin-bottom:10px;font-size:var(--fs-sm);color:var(--text-3)}
+.pending h4{margin:0 0 4px;font:600 15px/1.2 var(--font-display);color:var(--text-2)}
+.legend{display:flex;gap:var(--sp-4);margin-top:10px;font-size:var(--fs-sm);color:var(--text-3)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+
+.gen{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-3) var(--sp-5)}
+.ctl{display:flex;flex-direction:column;gap:6px;padding:10px 0;border-top:1px solid var(--hairline)}
+.ctl:nth-child(-n+2){border-top:0;padding-top:0}
+.ctl-row{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3)}
+.ctl-name{font-weight:500}
+.ctl-why{font-size:var(--fs-sm);color:var(--text-3)}
+.ctl-val{font-weight:600;color:var(--text-1);min-width:40px;text-align:right}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:20px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--accent) var(--p,50%),var(--hairline-strong) var(--p,50%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;margin-top:-6px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.4),0 0 0 .5px rgba(0,0,0,.2)}
+input[type=range]:disabled{opacity:.35;filter:grayscale(1)}
+.toggle{position:relative;width:36px;height:21px;border-radius:11px;background:var(--hairline-strong);border:0;cursor:pointer;transition:background var(--dur-base) var(--ease-out);flex:none}
+.toggle::after{content:"";position:absolute;top:2px;left:2px;width:17px;height:17px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.35);transition:transform var(--dur-base) var(--ease-spring)}
+.toggle[aria-checked="true"]{background:var(--accent)}
+.toggle[aria-checked="true"]::after{transform:translateX(15px)}
+
+.edits{display:flex;flex-direction:column;gap:8px}
+.edit{display:flex;gap:var(--sp-3);align-items:flex-start;padding:11px 12px;border-radius:9px;background:var(--surface-sunken);border:1px solid var(--hairline)}
+.edit .k{flex:none;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:3px 7px;border-radius:5px;background:var(--surface-overlay);color:var(--text-2);margin-top:1px;width:92px;text-align:center}
+.edit .k.lyr{color:var(--accent);background:var(--accent-soft)}
+.edit p{margin:0;flex:1;outline:none}
+.edit-add{display:flex;gap:8px;margin-top:4px}
+.edit-add input{flex:1;height:34px}
+
+.banner{display:flex;gap:var(--sp-3);padding:14px 16px;border-radius:var(--r-card);border:1px solid color-mix(in oklab,var(--danger) 40%,transparent);background:var(--danger-soft);margin-bottom:var(--sp-4);animation:rise var(--dur-slow) var(--ease-out) both}
+.banner .ic{color:var(--danger);margin-top:2px}
+.banner h4{margin:0 0 2px;font-size:var(--fs-md);font-weight:600}
+.banner p{margin:0;color:var(--text-2);font-size:var(--fs-sm)}
+.banner .acts{display:flex;gap:8px;margin-top:10px}
+.fix{margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--surface-sunken);border:1px solid var(--hairline);font-size:var(--fs-sm);color:var(--text-2);display:none}
+.fix.open{display:block}
+.fix ol{margin:0;padding-left:18px}.fix li{margin:3px 0}
+code{font-family:"Cascadia Mono",Consolas,monospace;font-size:12px;padding:2px 6px;border-radius:5px;background:var(--surface-overlay);color:var(--text-1)}
+.needs{display:flex;align-items:center;gap:10px;padding:16px;border-radius:9px;border:1px dashed var(--hairline-strong);color:var(--text-3);font-size:var(--fs-sm)}
+
+/* empty */
+.empty{max-width:560px;margin:12vh auto 0;text-align:left;animation:rise var(--dur-slow) var(--ease-out) both}
+.empty .eyebrow{font-size:var(--fs-xs);font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.empty h1{font:500 var(--fs-display)/1.1 var(--font-display);letter-spacing:-.02em;margin:10px 0 12px;font-variation-settings:"opsz" 96}
+.empty p{color:var(--text-2);margin:0 0 20px;font-size:15px}
+.empty .acts{display:flex;gap:8px}
+.empty .flow{margin-top:36px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.empty .flow div{padding:12px;border-radius:10px;border:1px solid var(--hairline);background:var(--surface-base);font-size:var(--fs-sm);color:var(--text-2)}
+.empty .flow b{display:block;color:var(--text-1);font-weight:600;margin-bottom:2px}
+.empty .flow .n{font:600 13px/1 var(--font-display);color:var(--accent);margin-bottom:8px;display:block}
+
+/* skeleton */
+.sk{border-radius:7px;background:linear-gradient(90deg,var(--surface-overlay) 0%,color-mix(in oklab,var(--surface-overlay) 60%,var(--text-3)) 45%,var(--surface-overlay) 90%);background-size:220% 100%;animation:shimmer 1.4s linear infinite}
+@keyframes shimmer{from{background-position:120% 0}to{background-position:-100% 0}}
+
+/* inspector */
+.tabs{display:flex;gap:1px;padding:6px var(--sp-2) 0;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--hairline);flex:none}
+.tab{position:relative;height:36px;padding:0 7px;flex:none;border:0;background:transparent;color:var(--text-2);font-weight:500;font-size:var(--fs-sm);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.tab:hover{color:var(--text-1)}
+.tab[aria-selected="true"]{color:var(--text-1)}
+.tab[aria-selected="true"]::after{content:"";position:absolute;left:8px;right:8px;bottom:-1px;height:2px;border-radius:2px;background:var(--accent)}
+.badge{min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--accent-soft);color:var(--accent);font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.badge.mute{display:none}
+.sect-h{font-size:var(--fs-xs);font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);margin:var(--sp-5) 0 var(--sp-2)}
+.sect-h:first-child{margin-top:0}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.metric{padding:10px;border-radius:9px;background:var(--surface-raised);border:1px solid var(--hairline)}
+.metric b{display:block;font:600 19px/1.1 var(--font-display);font-variant-numeric:lining-nums tabular-nums}
+.metric span{font-size:11.5px;color:var(--text-3)}
+.metric.warn b{color:var(--warn)}
+.dens{display:flex;flex-direction:column;gap:7px}
+.dens-row{display:grid;grid-template-columns:68px 1fr 44px;align-items:center;gap:8px;font-size:var(--fs-sm)}
+.dens-row .lab{color:var(--text-2)}
+.dens-track{position:relative;height:8px;border-radius:4px;background:var(--surface-sunken);border:1px solid var(--hairline)}
+.dens-track .band{position:absolute;top:0;bottom:0;left:30%;width:25%;background:color-mix(in oklab,var(--ok) 22%,transparent);border-left:1px dashed color-mix(in oklab,var(--ok) 50%,transparent);border-right:1px dashed color-mix(in oklab,var(--ok) 50%,transparent)}
+.dens-track .fill{position:absolute;top:1px;bottom:1px;left:1px;border-radius:3px;background:var(--text-2)}
+.dens-row.warn .fill{background:var(--warn)}
+.dens-row .v{text-align:right;color:var(--text-2)}
+.dens-row.warn .v{color:var(--warn);font-weight:600}
+.cap{font-size:11.5px;color:var(--text-3);margin-top:6px}
+.rhyme{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:var(--fs-sm)}
+.rhyme span:nth-child(odd){color:var(--text-2)}
+.rhyme span:nth-child(even){font-weight:600;letter-spacing:.12em}
+.issue{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--hairline);font-size:var(--fs-sm)}
+.issue:first-of-type{border-top:0}
+.issue svg{flex:none;margin-top:2px;color:var(--warn)}
+.issue.bad svg{color:var(--danger)}
+.issue b{font-weight:600}
+.issue p{margin:2px 0 0;color:var(--text-3)}
+
+.sugg{padding:12px;border-radius:10px;background:var(--surface-raised);border:1px solid var(--hairline);margin-bottom:8px;transition:opacity var(--dur-base),transform var(--dur-base) var(--ease-out),max-height var(--dur-base) var(--ease-out),margin var(--dur-base),padding var(--dur-base);max-height:400px;overflow:hidden}
+.sugg.gone{opacity:0;transform:translateX(16px);max-height:0;padding-top:0;padding-bottom:0;margin:0;border-width:0}
+.sugg-top{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.tagk{font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:2px 6px;border-radius:4px;background:var(--surface-overlay);color:var(--text-2)}
+.src{font-size:11px;color:var(--text-3);margin-left:auto;display:inline-flex;align-items:center;gap:4px}
+.src.model{color:var(--accent)}
+.sugg h5{margin:0 0 6px;font-size:13.5px;font-weight:600;line-height:1.35}
+.diff{font-size:12.5px;border-radius:7px;overflow:hidden;border:1px solid var(--hairline)}
+.diff div{padding:6px 9px;line-height:1.45}
+.diff .del{background:var(--danger-soft);color:var(--text-2);text-decoration:line-through;text-decoration-color:color-mix(in oklab,var(--danger) 60%,transparent)}
+.diff .add{background:var(--ok-soft);color:var(--text-1)}
+.sugg-acts{display:flex;gap:6px;margin-top:9px}
+.sugg-acts .btn{height:26px;font-size:12px;padding:0 10px}
+.bulk{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--sp-3);font-size:var(--sp-sm)}
+.bulk span{font-size:var(--fs-sm);color:var(--text-3)}
+
+.lab-intro{font-size:var(--fs-sm);color:var(--text-2);padding:10px 12px;border-radius:9px;border:1px solid var(--hairline);background:var(--surface-raised);margin-bottom:var(--sp-3)}
+.lab-intro b{color:var(--text-1)}
+.labi{display:flex;gap:var(--sp-3);padding:11px 0;border-top:1px solid var(--hairline)}
+.labi:first-of-type{border-top:0}
+.labi .body{flex:1;min-width:0}
+.labi h5{margin:0;font-size:13.5px;font-weight:600}
+.labi p{margin:3px 0 6px;font-size:var(--fs-sm);color:var(--text-2)}
+.labi .tags{display:flex;gap:6px;flex-wrap:wrap}
+.lt{font-size:10.5px;font-weight:600;padding:2px 6px;border-radius:4px;border:1px solid var(--hairline-strong);color:var(--text-3)}
+.lt.unv{color:var(--warn);border-color:color-mix(in oklab,var(--warn) 40%,transparent)}
+.lt.dead{color:var(--danger);border-color:color-mix(in oklab,var(--danger) 40%,transparent)}
+.labi.dead{opacity:.55}
+.wild{margin-top:var(--sp-4);padding:12px;border-radius:10px;border:1px dashed var(--accent-line);background:var(--accent-soft)}
+.wild h5{margin:0 0 4px;font:600 15px/1.2 var(--font-display)}
+.wild p{margin:0 0 10px;font-size:var(--fs-sm);color:var(--text-2)}
+
+.steps{display:flex;flex-direction:column;gap:2px}
+.step{display:flex;align-items:center;gap:10px;padding:8px 0;font-size:var(--fs-sm);color:var(--text-3)}
+.step .s{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--hairline-strong);display:flex;align-items:center;justify-content:center;flex:none}
+.step.done{color:var(--text-2)}.step.done .s{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.step.now{color:var(--text-1);font-weight:500}.step.now .s{border-color:var(--accent);border-top-color:transparent;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.prog{height:4px;border-radius:2px;background:var(--hairline-strong);overflow:hidden;margin:6px 0 14px}
+.prog i{display:block;height:100%;background:var(--accent);transition:width var(--dur-slow) var(--ease-out)}
+
+/* status bar */
+.statusbar{grid-area:sb;display:flex;align-items:center;gap:var(--sp-4);padding:0 var(--sp-3) 0 var(--sp-4);border-top:1px solid var(--hairline);background:var(--surface-base);font-size:11.5px;color:var(--text-3);z-index:var(--z-toolbar)}
+.statusbar .it{display:inline-flex;align-items:center;gap:6px}
+.statusbar .dot{width:6px;height:6px;box-shadow:none}
+.mockbar{margin-left:auto;display:inline-flex;align-items:center;gap:6px}
+.mockbar .lbl{font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:10px;color:var(--warn)}
+.mockbar .seg button{height:20px;font-size:11px;padding:0 8px}
+.sb-link{background:none;border:0;color:var(--text-3);cursor:pointer;display:inline-flex;gap:5px;align-items:center;font-size:11.5px;padding:0}
+.sb-link:hover{color:var(--text-1)}
+
+/* popover / menu */
+.pop{position:fixed;z-index:var(--z-popover);min-width:240px;max-height:calc(100vh - 16px);overflow:auto;background:var(--surface-overlay);border:1px solid var(--hairline-strong);border-radius:11px;box-shadow:var(--shadow-2);padding:6px;
+  transform-origin:top right;animation:pop var(--dur-base) var(--ease-spring) both}
+@keyframes pop{from{opacity:0;transform:scale(.96) translateY(-4px)}}
+.pop .mi{display:flex;align-items:center;gap:8px;width:100%;padding:7px 9px;border-radius:7px;border:0;background:transparent;text-align:left;cursor:pointer;font-size:var(--fs-sm)}
+.pop .mi:hover{background:var(--accent-soft)}
+.pop .mi small{margin-left:auto;color:var(--text-3)}
+.pop .mh{padding:6px 9px 4px;font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3)}
+.pop .hr{height:1px;background:var(--hairline);margin:5px 4px}
+.pop .row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 9px;font-size:var(--fs-sm)}
+.pop .order{display:flex;flex-direction:column;gap:3px;padding:2px 6px 6px}
+.pop .order div{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:6px;background:var(--surface-raised);border:1px solid var(--hairline);font-size:var(--fs-sm);cursor:grab}
+.pop .order div i{font-style:normal;color:var(--text-3);font-size:11px;width:14px}
+.mini-in{height:26px;width:82px;padding:0 8px;border-radius:6px;border:1px solid var(--hairline-strong);background:var(--surface-sunken);text-align:right}
+
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:var(--z-drawer);opacity:0;pointer-events:none;transition:opacity var(--dur-base)}
+.scrim.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:8px;right:8px;bottom:8px;width:460px;z-index:calc(var(--z-drawer) + 1);background:var(--surface-base);border:1px solid var(--hairline-strong);border-radius:14px;box-shadow:var(--shadow-2);
+  transform:translateX(calc(100% + 16px));transition:transform var(--dur-slow) var(--ease-out);display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.drawer-head{display:flex;align-items:center;gap:10px;padding:14px 14px 12px 20px;border-bottom:1px solid var(--hairline)}
+.drawer-head h2{margin:0;font:600 20px/1 var(--font-display);flex:1}
+.drawer-body{overflow:auto;padding:16px 20px 24px}
+.group{margin-bottom:var(--sp-5)}
+.group h6{margin:0 0 8px 2px;font-size:var(--fs-xs);font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3)}
+.inset{border-radius:11px;background:var(--surface-raised);border:1px solid var(--hairline);overflow:hidden}
+.srow{display:flex;align-items:center;gap:var(--sp-3);padding:11px 14px;border-top:1px solid var(--hairline)}
+.srow:first-child{border-top:0}
+.srow .t{flex:1;min-width:0}
+.srow .t b{display:block;font-weight:500}
+.srow .t span{display:block;font-size:var(--fs-sm);color:var(--text-3)}
+.srow select,.srow input[type=text],.srow input[type=number]{height:28px;border-radius:6px;border:1px solid var(--hairline-strong);background:var(--surface-sunken);padding:0 8px;max-width:180px}
+.srow textarea{width:100%;margin-top:8px;height:86px;font-size:12.5px}
+.swatches{display:flex;gap:8px}
+.sw{width:22px;height:22px;border-radius:50%;border:0;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+.sw[aria-pressed="true"]{box-shadow:0 0 0 2px var(--surface-raised),0 0 0 4px var(--text-1)}
+.drawer-foot{border-top:1px solid var(--hairline);padding:12px 20px;display:flex;gap:8px;align-items:center}
+.drawer-foot span{font-size:var(--fs-sm);color:var(--text-3);margin-right:auto}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:var(--z-modal);display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.42)}
+.modal.open{display:flex}
+.sheet{width:560px;max-width:calc(100vw - 32px);background:var(--surface-overlay);border:1px solid var(--hairline-strong);border-radius:14px;box-shadow:var(--shadow-2);padding:20px 22px;animation:pop var(--dur-base) var(--ease-spring) both}
+.sheet h2{margin:0 0 14px;font:600 20px/1 var(--font-display)}
+.keys{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px}
+.keys div{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--hairline);font-size:var(--fs-sm)}
+.keys kbd{margin-left:3px}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:44px;transform:translate(-50%,12px);opacity:0;z-index:var(--z-toast);padding:8px 14px;border-radius:var(--r-pill);background:var(--text-1);color:var(--bg);font-size:var(--fs-sm);font-weight:500;
+  transition:opacity var(--dur-base),transform var(--dur-base) var(--ease-spring);pointer-events:none;display:flex;gap:8px;align-items:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* splash */
+.splash{position:fixed;inset:0;z-index:var(--z-splash);background:var(--bg);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px;transition:opacity 380ms var(--ease-out)}
+.splash.out{opacity:0;pointer-events:none}
+.splash .mark{font:600 44px/1 var(--font-display);letter-spacing:-.02em;font-variation-settings:"opsz" 144;opacity:0;transform:translateY(8px);animation:rise 520ms var(--ease-out) 80ms both}
+.splash .mark i{font-style:normal;color:var(--accent)}
+.splash .wave{display:flex;gap:4px;height:22px;align-items:center}
+.splash .wave span{width:3px;border-radius:2px;background:var(--accent);animation:eq 900ms ease-in-out infinite}
+@keyframes eq{0%,100%{height:5px}50%{height:22px}}
+.splash .st{font-size:var(--fs-sm);color:var(--text-2);height:18px}
+.splash .sbar{width:220px;height:3px;border-radius:2px;background:var(--hairline-strong);overflow:hidden}
+.splash .sbar i{display:block;height:100%;width:0;background:var(--accent);transition:width 260ms var(--ease-out)}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:1ms !important;animation-iteration-count:1 !important;transition-duration:120ms !important}
+  .sk{animation:none}
+}
+@media (max-width:1180px){ :root{--right-w:320px} .gen{grid-template-columns:1fr} .ctl:nth-child(2){border-top:1px solid var(--hairline);padding-top:10px} }
+@media (max-width:1180px){
+  .app{grid-template-columns:min(var(--left-w),300px) minmax(0,1fr) 0px}
+  .app.left-collapsed{grid-template-columns:0px minmax(0,1fr) 0px}
+  .dock.right{position:fixed;top:52px;bottom:28px;right:0;width:340px;transform:translateX(102%);transition:transform var(--dur-slow) var(--ease-out);box-shadow:var(--shadow-2);z-index:30}
+  .app.right-open .dock.right{transform:none}
+  .dock.right .resizer{display:none}
+}
+@media (max-width:1100px){ .wordmark span{display:none} .seg-label{display:none} }
+@media (max-width:980px){ #copyAll span,#copyAll{padding:0 9px} }
+</style>
+</head>
+<body>
+
+<div class="splash" id="splash" role="status" aria-live="polite">
+  <div class="mark">Suno <i>Forge</i></div>
+  <div class="wave" aria-hidden="true"><span style="animation-delay:0ms"></span><span style="animation-delay:120ms"></span><span style="animation-delay:240ms"></span><span style="animation-delay:360ms"></span><span style="animation-delay:480ms"></span></div>
+  <div class="sbar"><i id="splashBar"></i></div>
+  <div class="st" id="splashSt">Loading your settings…</div>
+</div>
+
+<div class="app" id="app">
+  <!-- TOOLBAR -->
+  <header class="toolbar">
+    <button class="btn ghost icon" id="tglLeft" title="Toggle source panel (Ctrl+[)" aria-label="Toggle source panel"><svg class="i"><use href="#i-panel-l"/></svg></button>
+    <div class="wordmark"><b>Suno Forge</b><span>Lyric → v6</span></div>
+    <div class="tb-sep"></div>
+    <span class="seg-label">Model</span>
+    <div class="seg" role="group" aria-label="Suno model" id="sunoModel">
+      <button aria-pressed="true" data-m="v6">v6</button><button aria-pressed="false" data-m="v6-wild">v6-wild</button><button aria-pressed="false" data-m="v6-mini">v6-mini</button>
+    </div>
+    <div class="tb-spacer"></div>
+    <button class="pill" id="ollamaPill" aria-haspopup="menu" title="Ollama model used for analysis">
+      <span class="dot" id="olDot"></span><svg class="i sm"><use href="#i-cpu"/></svg><span id="olName">qwen3:14b</span><span class="meta" id="olMeta">loaded</span><svg class="i sm"><use href="#i-chev"/></svg>
+    </button>
+    <button class="btn" id="copyAll" title="Copy every output section (Ctrl+Shift+C)"><svg class="i"><use href="#i-layers"/></svg>Copy all</button>
+    <button class="btn primary" id="analyze" title="Analyze lyrics (Ctrl+Enter)"><svg class="i"><use href="#i-wand"/></svg>Analyze <kbd>Ctrl ↵</kbd></button>
+    <div class="tb-sep"></div>
+    <button class="btn ghost icon" id="openSettings" title="Settings (Ctrl+,)" aria-label="Settings"><svg class="i"><use href="#i-sliders"/></svg></button>
+    <button class="btn ghost icon" id="tglRight" title="Toggle inspector (Ctrl+])" aria-label="Toggle inspector"><svg class="i"><use href="#i-panel-r"/></svg></button>
+  </header>
+
+  <!-- SOURCE DOCK -->
+  <aside class="dock left" id="dockLeft" aria-label="Source">
+    <div class="dock-inner">
+      <div class="dock-head"><span class="dock-title">Source</span><div class="tb-spacer"></div>
+        <button class="btn ghost" id="pasteBtn" style="height:26px;font-size:12px"><svg class="i sm"><use href="#i-paste"/></svg>Paste</button>
+        <button class="btn ghost" id="clearBtn" style="height:26px;font-size:12px">Clear</button>
+      </div>
+      <div class="dock-body stack">
+        <div>
+          <label class="field-label" for="lyricsIn">Your lyrics <span class="num" id="inCount">0 lines</span></label>
+          <textarea class="well lyrics-in" id="lyricsIn" spellcheck="false" placeholder="Paste or type raw lyrics. Section words like “Verse” or “Chorus” on their own line are picked up automatically."></textarea>
+        </div>
+        <div>
+          <label class="field-label" for="titleIn">Working title <span class="num">optional</span></label>
+          <input class="well" id="titleIn" style="height:36px;padding:0 12px" placeholder="Leave blank to let Forge suggest one">
+        </div>
+        <div>
+          <div class="field-label">Sound references <span class="num">artist or style</span></div>
+          <div class="refs" id="refs"></div>
+          <input class="well ref-add" id="refAdd" style="margin-top:6px" placeholder="Add an artist or style, then press Enter">
+        </div>
+        <div>
+          <div class="field-label">Direction <span class="num">genre, mood</span></div>
+          <div class="chips" id="hintChips"></div>
+        </div>
+      </div>
+      <div class="src-foot"><span><b class="num" id="ftWords">0</b> words</span><span><b class="num" id="ftSecs">0</b> sections</span><span><b class="num" id="ftChars">0</b> chars</span></div>
+    </div>
+    <div class="resizer" data-side="left" title="Drag to resize"></div>
+  </aside>
+
+  <!-- CANVAS -->
+  <main class="canvas" id="canvas" aria-label="Suno output"><div class="canvas-inner" id="canvasInner"></div></main>
+
+  <!-- INSPECTOR -->
+  <aside class="dock right" id="dockRight" aria-label="Inspector">
+    <div class="resizer" data-side="right" title="Drag to resize"></div>
+    <div class="dock-inner">
+      <div class="tabs" role="tablist" id="tabs">
+        <button class="tab" role="tab" aria-selected="true" data-tab="analysis">Analysis</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="suggest">Suggestions <span class="badge" id="sgBadge">6</span></button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="refs">References <span class="badge" id="refBadge">2</span></button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="lab"><svg class="i sm"><use href="#i-flask"/></svg>Lab <span class="badge mute" id="labBadge">0</span></button>
+      </div>
+      <div class="dock-body" id="inspector"></div>
+    </div>
+  </aside>
+
+  <!-- STATUS BAR -->
+  <footer class="statusbar">
+    <span class="it"><span class="dot" id="sbDot"></span><span id="sbOl">Ollama · localhost:11434</span></span>
+    <span class="it num" id="sbLast">Analyzed 8:41 PM · 2.3 s</span>
+    <span class="it num" id="sbTotals">Style 0/1000 · Lyrics 0/3000</span>
+    <button class="sb-link" id="openKeys"><svg class="i sm"><use href="#i-key"/></svg>Shortcuts <kbd>?</kbd></button>
+    <span class="mockbar"><span class="lbl">Mockup state</span>
+      <span class="seg" id="stateSeg"><button data-s="empty" aria-pressed="false">Empty</button><button data-s="loading" aria-pressed="false">Loading</button><button data-s="ready" aria-pressed="true">Ready</button><button data-s="error" aria-pressed="false">Error</button></span>
+    </span>
+  </footer>
+</div>
+
+<!-- SETTINGS DRAWER -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Settings" aria-hidden="true">
+  <div class="drawer-head"><h2>Settings</h2><button class="btn ghost icon" id="closeSettings" aria-label="Close settings"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div class="drawer-body" id="settingsBody"></div>
+  <div class="drawer-foot"><span>Changes apply live · saved on this computer</span>
+    <button class="btn" id="exportCfg"><svg class="i sm"><use href="#i-down"/></svg>Export</button>
+    <button class="btn"><svg class="i sm"><use href="#i-up"/></svg>Import</button>
+  </div>
+</aside>
+
+<!-- SHORTCUTS -->
+<div class="modal" id="keysModal" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts">
+  <div class="sheet">
+    <h2>Keyboard shortcuts</h2>
+    <div class="keys">
+      <div>Analyze<span><kbd>Ctrl</kbd><kbd>Enter</kbd></span></div>
+      <div>Copy all sections<span><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>C</kbd></span></div>
+      <div>Copy Lyrics<span><kbd>Alt</kbd><kbd>1</kbd></span></div>
+      <div>Copy Style<span><kbd>Alt</kbd><kbd>2</kbd></span></div>
+      <div>Copy Exclude<span><kbd>Alt</kbd><kbd>3</kbd></span></div>
+      <div>Copy Generation<span><kbd>Alt</kbd><kbd>4</kbd></span></div>
+      <div>Copy Title<span><kbd>Alt</kbd><kbd>5</kbd></span></div>
+      <div>Copy Edit prompts<span><kbd>Alt</kbd><kbd>6</kbd></span></div>
+      <div>Accept top suggestion<span><kbd>Ctrl</kbd><kbd>Y</kbd></span></div>
+      <div>Inspector tabs<span><kbd>Ctrl</kbd><kbd>1–4</kbd></span></div>
+      <div>Toggle source panel<span><kbd>Ctrl</kbd><kbd>[</kbd></span></div>
+      <div>Toggle inspector<span><kbd>Ctrl</kbd><kbd>]</kbd></span></div>
+      <div>Settings<span><kbd>Ctrl</kbd><kbd>,</kbd></span></div>
+      <div>Close anything<span><kbd>Esc</kbd></span></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><svg class="i sm"><use href="#i-check"/></svg><span id="toastTx">Copied</span></div>
+
+<!-- ICONS (Lucide-style, stroke 1.75) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></symbol>
+  <symbol id="i-cfg" viewBox="0 0 24 24"><path d="M20 7h-9M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></symbol>
+  <symbol id="i-wand" viewBox="0 0 24 24"><path d="m21.6 3.6-1.2-1.2a1.2 1.2 0 0 0-1.7 0L2.4 18.6a1.2 1.2 0 0 0 0 1.7l1.3 1.3a1.2 1.2 0 0 0 1.7 0L21.6 5.4a1.2 1.2 0 0 0 0-1.8M14 7l3 3M5 6v4M19 14v4M10 2v2M7 8H3M21 16h-4M11 3H9"/></symbol>
+  <symbol id="i-panel-l" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></symbol>
+  <symbol id="i-panel-r" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M15 3v18"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M10 2v7.3M14 9.3V2M8.5 2h7M14 9.3a6.5 6.5 0 1 1-4 0M5.5 16h13"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.7 18-8-14a2 2 0 0 0-3.5 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.8 9.8 0 0 1 6.7 2.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-9 9 9.8 9.8 0 0 1-6.7-2.7L3 16M8 16H3v5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"/></symbol>
+  <symbol id="i-paste" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.8 2.2a2 2 0 0 0-1.6 0L2.6 6.1a1 1 0 0 0 0 1.8l8.6 3.9a2 2 0 0 0 1.6 0l8.6-3.9a1 1 0 0 0 0-1.8ZM22 17.6l-9.2 4.2a2 2 0 0 1-1.6 0L2 17.6M22 12.6l-9.2 4.2a2 2 0 0 1-1.6 0L2 12.6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-rule" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></symbol>
+</svg>
+
+<script>
+/* =========================================================
+   MOCKUP ONLY — fake data, no Ollama calls. Proves layout,
+   states, and interaction. Not application code.
+   ========================================================= */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const store={get(k,d){try{const v=localStorage.getItem('sf.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('sf.'+k,JSON.stringify(v))}catch(e){}}};
+const ic=(n,c='')=>`<svg class="i ${c}"><use href="#i-${n}"/></svg>`;
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+
+const RAW=`Verse
+Dashboard glow and a two-lane prayer
+Mile marker ninety, nobody there
+Your old cassette with the label peeled
+Still singing truths that the highway sealed
+
+Chorus
+There's rust on the radio
+Static where your voice used to go
+I keep the dial on a station that died
+Rust on the radio, riding passenger side
+
+Verse
+Gas station coffee and a borrowed coat in the middle of November when the wind came off the coast
+Every exit sign is spelling out your name
+The headlights cut the dark but the dark stays the same
+
+Chorus
+There's rust on the radio
+Static where your voice used to go
+I keep the dial on a station that died
+Rust on the radio, riding passenger side
+
+Bridge
+(fading out) turn it up, turn it up
+Let the crackle fill the cab
+If I can't hear you singing
+I'll take the static that I have
+
+Chorus
+There's rust on the radio
+Static where your voice used to go
+I keep the dial on a station that died
+Rust on the radio, riding passenger side
+
+Outro
+Rust on the radio`;
+
+const HINTS=['heartland rock','no autotune','driving','late-night'];
+const REFS=[{name:'Bruce Springsteen',type:'Artist',w:70,src:'saved',traits:[
+   ['Genre & era','Heartland rock, late-1970s to mid-80s','style'],
+   ['Tempo feel','Driving straight eighths, mid-tempo, 110–125 BPM','style'],
+   ['Vocal','Raspy, strained baritone; shouted climaxes; storyteller narrator','style'],
+   ['Delivery shifts','Half-spoken verses that open up into a belted chorus','tags'],
+   ['Signature instruments','Hammond organ, glockenspiel, jangling electric guitars, tenor sax solos, harmonica','style'],
+   ['Production','Big live room drums, wall-of-sound layering','style'],
+   ['Structure habits','Harmonica or organ intro, sax break before the last chorus, long gang-vocal outro','tags'],
+   ['Lyrical devices','Cars, highways and hometowns; named characters; escape-or-stay tension','ideas']]},
+  {name:'Americana',type:'Style',w:30,src:'model',traits:[
+   ['Texture','Pedal steel swells, acoustic rhythm guitar under the band','style'],
+   ['Vocal colour','A little twang on held vowels','off'],
+   ['Structure habits','Stripped, near-acoustic bridge','tags']]}];
+
+const OUT={
+  title:'Rust on the Radio',
+  titleAlts:['Station That Died','Passenger Side','Static Where You Were'],
+  style:'Heartland rock, late-1970s to 80s, melancholic yet driving, jangling electric guitar, Hammond organ, glockenspiel accents, pedal steel swells, raspy strained male baritone with shouted climaxes, big live-room drums, wall-of-sound layering, 116 BPM',
+  slots:[['Genre','Heartland rock'],['Era','late-70s–80s',1],['Mood','melancholic, driving'],['Instr','guitar · organ · glockenspiel',1],['Texture','pedal steel',1],['Vocal','raspy baritone, shouted peaks',1],['Prod','live room, wall of sound',1],['Tempo','116 BPM',1]],
+  exclude:'autotune, glossy pop production, EDM drops, female lead vocals',
+  lyrics:[
+    ['r','[Intro: harmonica, organ swell]'],
+    ['t','[Verse 1]'],'Dashboard glow and a two-lane prayer','Mile marker ninety, nobody there','Your old cassette with the label peeled','Still singing truths that the highway sealed',
+    ['t','[Chorus]'],"There's rust on the radio",'Static where your voice used to go','I keep the dial on a station that died','Rust on the radio, riding passenger side',
+    ['r','[Verse 2: half-spoken, close-mic]'],['c','Gas station coffee, a borrowed coat'],['c','Mid-November, wind off the coast'],'Every exit sign is spelling out your name','The headlights cut the dark, but the dark stays the same',
+    ['t','[Chorus]'],"There's rust on the radio",'Static where your voice used to go','I keep the dial on a station that died','Rust on the radio, riding passenger side',
+    ['c','[Bridge: half-time, stripped back, fading]'],'Turn it up, turn it up','Let the crackle fill the cab',"If I can't hear you singing",'I\'ll take the static that I have',
+    ['r','[Instrumental: tenor sax solo]'],
+    ['c','[Final Chorus: belted, full band, key lift]'],"There's rust on the radio",'Static where your voice used to go','I keep the dial on a station that died','Rust on the radio, riding passenger side',
+    ['r','[Outro: gang vocals, long fade under radio static]'],'Rust on the radio',['t','[End]']
+  ],
+  edits:[
+    ['Section edit','In the bridge, drop the drums to half-time and keep only organ and vocal, then bring the full band back on the final chorus.'],
+    ['Section edit','Raise the final chorus by a whole step without changing the tempo.'],
+    ['Lyric refine','Replace “Let the crackle fill the cab” with “Let the crackle fill the cab tonight” and keep the melody.'],
+    ['Section edit','Fade the outro out under radio static over the last eight bars.']
+  ]
+};
+const SUGG=[
+  {k:'Lyric',src:'rule',h:'Verse 2, line 1 is 21 syllables — too crowded to sing (target ≤ 12)',del:'Gas station coffee and a borrowed coat in the middle of November when the wind came off the coast',add:'Gas station coffee, a borrowed coat / Mid-November, wind off the coast',applied:true},
+  {k:'Reference',src:'model',h:'Decoded your 2 references into style and section-tag traits (70/30 blend)',del:'Bruce Springsteen · Americana',add:'Hammond organ, glockenspiel, pedal steel, shouted baritone peaks, sax break, gang-vocal outro',applied:true},
+  {k:'Style → Exclude',src:'rule',h:'Negatives in Style get misread — moved to Exclude',del:'no autotune (Style)',add:'autotune (Exclude)',applied:true},
+  {k:'Lyric',src:'rule',h:'Parentheses are sung as backing vocals — “(fading out)” moved into the Bridge tag',del:'(fading out) turn it up, turn it up',add:'[Bridge: … fading]  Turn it up, turn it up',applied:true},
+  {k:'Structure',src:'model',h:'Chorus repeats 3× unchanged — label the last one as a payoff with a key lift',del:'[Chorus]',add:'[Final Chorus: full band, key lift]',applied:true},
+  {k:'Generation',src:'model',h:'Heartland is a well-defined lane — keep Style Influence strict and Weirdness moderate',del:'Weirdness 50 · Style Influence 50',add:'Weirdness 40 · Style Influence 75',applied:true}
+];
+const LAB=[
+  {h:'Wild draft, tame finish',p:'Generate a few takes on v6-wild, then bring the best section into v6 and refine it with section edits instead of re-rolling.',t:['Workflow','Suno v6 coverage'],s:'unv'},
+  {h:'Variety off for control',p:'Variety silently rewrites your Style prompt. Testers report tighter adherence with it off.',t:['Setting','Tester report'],s:'unv'},
+  {h:'Emotion per section',p:'Add a short delivery cue to a section tag — [Verse 2: whispered, close-mic] — instead of global mood words.',t:['Metatags','r/SunoAI'],s:'unv'},
+  {h:'Named instruments, not adjectives',p:'Swap “energetic, cool” for 3–5 real instruments. Forge already does this in Style; this also writes them into section tags.',t:['Style','r/SunoAI'],s:'unv'},
+  {h:'Scream via tag, not text',p:'Tag the delivery ([Chorus: screamed]) and add the genre cue in Style rather than typing “AAAH” into lyrics.',t:['Vocals','r/SunoAI'],s:'unv'},
+  {h:'Punctuation cues',p:'Ellipses for held pauses, ALL CAPS for emphasis, hyphens to stretch a syllable (“lo-o-ove”). Pre-v6 thread — retest.',t:['Lyrics','r/SunoAI · 2024'],s:'unv'},
+  {h:'Cover as remaster',p:'Run a keeper back through Cover with a cleaner Style prompt to clear muffled highs. v4.5-era trick — retest on v6.',t:['Workflow','r/SunoAI · 2025'],s:'unv'},
+  {h:'Stretch an instrumental break',p:'Stack [Instrumental] → [Guitar Solo] → [Instrumental] with no lyrics between to lengthen breaks. Mixed reports.',t:['Structure','r/SunoAI'],s:'unv'},
+  {h:'“Super Suno Prompt” tag',p:'The old [#Super Suno Prompt: …] bracket hack. Inconsistent even at its peak; listed so you know to skip it.',t:['Legacy'],s:'dead'}
+];
+
+let state={view:store.get('view','ready'),tab:store.get('tab','analysis'),theme:store.get('theme','graphite'),accent:store.get('accent',null),
+  labOn:store.get('labOn',[]),dismissed:[],fs:store.get('fs',14)};
+
+/* ---------- canvas renderers ---------- */
+function cardHead(id,title,sub,meter,n){
+  return `<div class="card-head"><div class="card-title"><h3>${title}</h3><small>${sub}</small></div>
+    ${meter?`<div class="meter num" data-meter="${id}"><span></span><div class="bar"><i></i></div></div>`:''}
+    <button class="btn ghost icon cfg" data-cfg="${id}" title="Configure ${title}" aria-label="Configure ${title}">${ic('cfg')}</button>
+    <button class="btn copy" data-copy="${id}" title="Copy ${title} (Alt+${n})">${ic('copy','sm')}<span>Copy</span></button></div>`;
+}
+function rail(){
+  const items=[['c-lyr','Lyrics','ok'],['c-style','Style','ok'],['c-excl','Exclude','ok'],['c-gen','Generation','ok'],['c-title','Title','ok'],['c-edit','Edits',state.view==='error'?'off':'ok']];
+  return `<nav class="rail" aria-label="Sections">${items.map(([id,l,s])=>`<a href="#${id}"><span class="rd ${s}"></span>${l}</a>`).join('')}</nav>`;
+}
+function lyricsHTML(){
+  return OUT.lyrics.map((l,i)=>{
+    if(typeof l==='string')return `<span class="ln">${esc(l)}</span>`;
+    const [t,v]=l, isTag=v.startsWith('[');
+    if(t==='r')return `<span class="ln mt sec"><span class="rf">${esc(v)}</span></span>`;
+    return `<span class="ln ${isTag?'mt':''} ${isTag&&i>0?'sec':''} ${t==='c'?'':''}">${t==='c'?`<span class="chg">${esc(v)}</span>`:esc(v)}</span>`;
+  }).join('');
+}
+function genHTML(){
+  const sl=(id,name,val,why,dis)=>`<div class="ctl"><div class="ctl-row"><span class="ctl-name">${name}</span><span class="ctl-val num" id="${id}V">${dis?'—':val+'%'}</span></div>
+    <input type="range" min="0" max="100" value="${val}" id="${id}" ${dis?'disabled':''} style="--p:${val}%" aria-label="${name}"><span class="ctl-why">${why}</span></div>`;
+  const tg=(id,name,on,why)=>`<div class="ctl"><div class="ctl-row"><span class="ctl-name">${name}</span><button class="toggle" role="switch" aria-checked="${on}" id="${id}" aria-label="${name}"></button></div><span class="ctl-why">${why}</span></div>`;
+  return `<div class="gen">
+    ${sl('gW','Weirdness',40,'Moderate — keeps the hook stable, room for fills.')}
+    ${sl('gS','Style Influence',75,'Strict — heartland is a well-defined lane.')}
+    <div class="ctl"><div class="ctl-row"><span class="ctl-name">Vocal</span>
+      <div class="seg" role="group" aria-label="Vocal gender"><button aria-pressed="false">Auto</button><button aria-pressed="true">Male</button><button aria-pressed="false">Female</button></div></div>
+      <span class="ctl-why">Matches “male baritone” in Style.</span></div>
+    ${sl('gA','Audio Influence',50,'Only applies when you upload reference audio.',true)}
+    ${tg('gI','Instrumental',false,'Off — this lyric has vocals.')}
+    ${tg('gV','Variety',false,'Off — stops Suno rewriting your Style prompt.')}
+    ${tg('gM','Max Mode',false,'Off — about 2× credits. Turn on for the keeper.')}
+    <div class="ctl"><div class="ctl-row"><span class="ctl-name">Persona / Voice</span><span class="ctl-why">None selected</span></div><span class="ctl-why">Set in Suno; Forge notes it for your records.</span></div>
+  </div>`;
+}
+function editsHTML(){
+  if(state.view==='error')return `<div class="needs">${ic('cpu')}Edit prompts are written by your local model. Reconnect Ollama to generate them.</div>`;
+  return `<div class="edits">${OUT.edits.map((e,i)=>`<div class="edit"><span class="k ${e[0].startsWith('Lyric')?'lyr':''}">${e[0]}</span><p contenteditable="true" spellcheck="false">${e[1]}</p>
+    <button class="btn ghost icon" data-copyline="${i}" title="Copy this edit" aria-label="Copy this edit">${ic('copy','sm')}</button></div>`).join('')}
+    <div class="edit-add"><input class="well" placeholder="Describe another change in plain words — Forge rewrites it as a v6 edit…" style="height:34px;padding:0 12px"><button class="btn">${ic('plus','sm')}Add</button></div></div>`;
+}
+function renderCanvas(){
+  const c=$('#canvasInner');
+  if(state.view==='empty'){
+    c.innerHTML=`<div class="empty"><div class="eyebrow">Suno v6 · Custom Mode</div><h1>Start with a lyric.</h1>
+      <p>Paste your words on the left. Forge splits them into Suno’s fields, checks them against v6 rules, and asks your local model for style tags and edit prompts.</p>
+      <div class="acts"><button class="btn primary" id="emPaste">${ic('paste')}Paste from clipboard</button><button class="btn" id="emSample">Load a sample song</button></div>
+      <div class="flow"><div><span class="n">01</span><b>Paste</b>Raw lyrics, any format. Section words are detected.</div>
+      <div><span class="n">02</span><b>Analyze</b>Rule checks run instantly; your model adds ideas.</div>
+      <div><span class="n">03</span><b>Copy</b>Each Suno field gets its own copy button.</div></div></div>`;
+    $('#emSample').onclick=()=>{$('#lyricsIn').value=RAW;syncSource();runAnalyze()};
+    $('#emPaste').onclick=()=>$('#pasteBtn').click();
+    return;
+  }
+  if(state.view==='loading'){
+    const sk=(h,w='100%')=>`<div class="sk" style="height:${h}px;width:${w};margin-top:8px"></div>`;
+    c.innerHTML=rail()+`<div class="card"><div class="card-head"><div class="card-title"><h3>Lyrics</h3><small>Formatting sections…</small></div></div><div class="card-body">${sk(18,'40%')}${sk(16,'72%')}${sk(16,'64%')}${sk(16,'70%')}${sk(18,'30%')}${sk(16,'58%')}${sk(16,'66%')}</div></div>
+      <div class="card"><div class="card-head"><div class="card-title"><h3>Style of Music</h3><small>Asking your model for style tags…</small></div></div><div class="card-body">${sk(64)}${sk(22,'60%')}</div></div>
+      <div class="card"><div class="card-head"><div class="card-title"><h3>Exclude Styles</h3><small>Waiting on analysis…</small></div></div><div class="card-body">${sk(44)}</div></div>`;
+    return;
+  }
+  const err=state.view==='error';
+  c.innerHTML=rail()+(err?`<div class="banner" role="alert"><span class="ic">${ic('alert')}</span><div style="flex:1">
+      <h4>Couldn’t reach Ollama at localhost:11434</h4>
+      <p>Showing rule-based results only. Title, structure and checks are complete; style ideas and edit prompts need a model.</p>
+      <div class="acts"><button class="btn primary" id="retry">${ic('refresh','sm')}Retry</button><button class="btn" id="howFix">How to fix</button><button class="btn ghost" id="diag">Copy diagnostics</button></div>
+      <div class="fix" id="fixBox"><ol><li>Make sure Ollama is running — look for its icon in the system tray.</li>
+      <li>If it is running, Ollama may be blocking pages opened from a file. Run this once in a terminal, then restart Ollama:<br><code>setx OLLAMA_ORIGINS "*"</code> <button class="btn ghost" style="height:24px;font-size:12px" id="copyFix">${ic('copy','sm')}Copy</button></li>
+      <li>Click Retry.</li></ol></div></div></div>`:'')+
+  `<section class="card" id="c-lyr">${cardHead('lyr','Lyrics','Paste into Suno’s Lyrics box · metatags in brackets aren’t sung',true,1)}
+    <div class="card-body"><div class="editable lyrics-out" contenteditable="true" spellcheck="false" data-field="lyr">${lyricsHTML()}</div>
+    <div class="legend"><span><i style="background:var(--accent)"></i>Metatag — not sung</span><span><i style="background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent-line)"></i>Changed from your original</span><span><i style="border-bottom:1.5px dotted var(--accent);border-radius:0;height:7px"></i>From a sound reference</span></div></div></section>
+  <section class="card" id="c-style">${cardHead('style','Style of Music','Genre → era → mood → instruments → vocal → production → tempo',true,2)}
+    <div class="card-body"><div class="editable" contenteditable="true" spellcheck="false" data-field="style">${OUT.style}</div>
+    <div class="slots">${OUT.slots.map(([k,v,r])=>`<span class="slot ${r?'ref':''}" ${r?'title="From a sound reference"':''}><em>${k}</em><span>${v}</span></span>`).join('')}</div>
+    <div class="guard">${ic('info','sm')}<span><b>1 artist name</b> kept out of this text. Dashed slots came from your references.</span><button class="lnk" id="keepNames">Keep names</button></div>
+    ${err?`<div class="note">${ic('rule','sm')}Built from your direction chips and rules only. Reconnect Ollama for richer tags.</div>`:''}</div></section>
+  <section class="card" id="c-excl">${cardHead('excl','Exclude Styles','Under Advanced Options in Suno',true,3)}
+    <div class="card-body"><div class="editable" contenteditable="true" spellcheck="false" data-field="excl">${OUT.exclude}</div>
+    <div class="note">${ic('info','sm')}Picked up “no autotune” from your direction and moved it here.</div></div></section>
+  <section class="card" id="c-gen">${cardHead('gen','Generation','Set these in Suno’s Custom Mode panel',false,4)}<div class="card-body">${genHTML()}</div></section>
+  <section class="card" id="c-title">${cardHead('title','Title','Last field in Suno · doesn’t change the sound',true,5)}
+    <div class="card-body"><div class="editable title-out" contenteditable="true" spellcheck="false" data-field="title">${OUT.title}</div>
+    <div class="alts">${OUT.titleAlts.map(a=>`<button>${a}</button>`).join('')}</div></div></section>
+  <section class="card" id="c-edit">${cardHead('edit','v6 Edit Prompts','After your first generation: plain-language section edits and lyric swaps',false,6)}<div class="card-body">${editsHTML()}</div></section>`;
+  wireCanvas();
+}
+
+/* ---------- inspector ---------- */
+function renderInspector(){
+  const b=$('#inspector');
+  $$('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.tab===state.tab));
+  const live=SUGG.filter((s,i)=>!state.dismissed.includes(i));
+  $('#sgBadge').textContent=state.view==='ready'||state.view==='error'?live.filter(s=>state.view!=='error'||s.src==='rule').length:0;
+  $('#labBadge').textContent=state.labOn.length;$('#labBadge').className='badge'+(state.labOn.length?'':' mute');
+
+  if(state.view==='empty'){
+    b.innerHTML=`<div class="sect-h">What gets checked</div><div class="stack" style="gap:0">${[
+      ['Line density','Flags lines too crowded to sing at the target tempo.'],['Structure','Detects sections and suggests missing ones.'],
+      ['Suno syntax','Parentheses, negatives in Style, artist names, length limits.'],['Hook strength','Counts title and hook repeats.'],['Model ideas','Style tags, edit prompts, title options from your local model.']]
+      .map(([h,p])=>`<div class="issue"><span style="color:var(--text-3)">${ic('rule','sm')}</span><div><b>${h}</b><p>${p}</p></div></div>`).join('')}</div>`;
+    return;
+  }
+  if(state.view==='loading'){
+    b.innerHTML=`<div class="sect-h">Analyzing</div><div class="prog"><i id="lp" style="width:${loadStep/STEPS.length*100}%"></i></div><div class="steps">${STEPS.map((s,i)=>`<div class="step ${i<loadStep?'done':i===loadStep?'now':''}"><span class="s">${i<loadStep?ic('check','sm'):''}</span>${i<loadStep?s[1]:s[0]}</div>`).join('')}</div>
+      <p class="cap" style="margin-top:14px">You can keep editing while this runs. Esc cancels.</p>`;
+    return;
+  }
+  if(state.tab==='analysis'){
+    const dens=[['Verse 1',8.5,false],['Chorus',8.3,false],['Verse 2',13.8,true],['Bridge',6.8,false],['Outro',6,false]];
+    b.innerHTML=`<div class="sect-h">Overview</div>
+      <div class="metrics"><div class="metric"><b class="num">34</b><span>lines</span></div><div class="metric"><b class="num">7</b><span>sections</span></div><div class="metric"><b class="num">212</b><span>words</span></div>
+      <div class="metric"><b class="num">~3:10</b><span>est. length</span></div><div class="metric"><b class="num">9×</b><span>hook repeats</span></div><div class="metric warn"><b class="num">4</b><span>issues found</span></div></div>
+      <div class="sect-h">Syllables per line</div><div class="dens">${dens.map(([l,v,w])=>`<div class="dens-row ${w?'warn':''}"><span class="lab">${l}</span><div class="dens-track"><span class="band"></span><span class="fill" style="width:${Math.min(v/20*100,100)}%"></span></div><span class="v num">${v.toFixed(1)}</span></div>`).join('')}</div>
+      <div class="cap">Shaded band = comfortable range at 112 BPM (6–11). Measured on your original text.</div>
+      <div class="sect-h">Rhyme scheme</div><div class="rhyme"><span>Verse 1</span><span>AABB</span><span>Chorus</span><span>AABB</span><span>Verse 2</span><span>AABB</span><span>Bridge</span><span>XAXA</span></div>
+      <div class="sect-h">Issues in your original</div>
+      <div class="issue bad">${ic('alert','sm')}<div><b>Line too long to sing</b><p>Verse 2, line 1 — 21 syllables.</p></div></div>
+      <div class="issue">${ic('alert','sm')}<div><b>Parentheses will be sung</b><p>“(fading out)” in the Bridge becomes a backing vocal.</p></div></div>
+      <div class="issue">${ic('alert','sm')}<div><b>Artist name kept out of output</b><p>“Bruce Springsteen” was decoded into traits. Suno ignores names pasted into it.</p></div></div>
+      <div class="issue">${ic('alert','sm')}<div><b>Negative instruction</b><p>“no autotune” belongs in Exclude, not Style.</p></div></div>`;
+  } else if(state.tab==='suggest'){
+    const list=SUGG.map((s,i)=>({...s,i})).filter(s=>!state.dismissed.includes(s.i)&&(state.view!=='error'||s.src==='rule'));
+    b.innerHTML=`<div class="bulk"><span>${list.length} applied to the output · undo any</span><button class="btn ghost" style="height:26px;font-size:12px">Revert all</button></div>`+
+      list.map(s=>`<div class="sugg" data-s="${s.i}"><div class="sugg-top"><span class="tagk">${s.k}</span><span class="src ${s.src==='model'?'model':''}">${s.src==='model'?ic('cpu','sm')+'qwen3:14b':ic('rule','sm')+'Rule'}</span></div>
+        <h5>${s.h}</h5><div class="diff"><div class="del">${esc(s.del)}</div><div class="add">${esc(s.add)}</div></div>
+        <div class="sugg-acts"><button class="btn" data-keep="${s.i}">${ic('check','sm')}Keep</button><button class="btn ghost" data-undo="${s.i}">Undo</button></div></div>`).join('')+
+      (state.view==='error'?`<div class="needs" style="margin-top:8px">${ic('cpu')}Model suggestions are paused while Ollama is offline.</div>`:'');
+    $$('[data-undo],[data-keep]').forEach(btn=>btn.onclick=()=>{const i=+(btn.dataset.undo??btn.dataset.keep);const el=btn.closest('.sugg');el.classList.add('gone');
+      setTimeout(()=>{state.dismissed.push(i);renderInspector()},260);toast(btn.dataset.undo?'Suggestion undone in output':'Kept')});
+  } else if(state.tab==='refs'){
+    const err=state.view==='error';
+    const opts={style:'Style',tags:'Tags',ideas:'Ideas',off:'Off'};
+    const block=(r,ri)=>{
+      if(err&&r.src==='model')return `<div class="pending"><h4>${esc(r.name)}</h4>Not decoded yet. This one needs your model. Reconnect Ollama, or save it to Style DNA once it’s decoded so it works offline.</div>`;
+      return `<div class="refblock"><div class="rhead"><span class="rk ${r.type==='Style'?'sty':''}">${r.type}</span><h4>${esc(r.name)}</h4><span class="num" style="font-weight:600;color:var(--text-2)">${r.w}%</span></div>
+      <div class="rmeta ${r.src==='model'?'model':''}">${r.src==='saved'?ic('rule','sm')+'From your Style DNA library · decoded Nov 2':ic('cpu','sm')+'Decoded just now by qwen3:14b'}
+        ${r.src==='model'?'<button class="btn ghost" style="height:22px;font-size:11.5px;margin-left:auto;padding:0 8px" data-save="'+ri+'">Save to DNA</button>':'<button class="btn ghost" style="height:22px;font-size:11.5px;margin-left:auto;padding:0 8px">Re-decode</button>'}</div>
+      ${r.traits.map((t,ti)=>{const choices=t[0]==='Lyrical devices'?['ideas','off']:['style','tags','off'];
+        return `<div class="trait ${t[2]==='off'?'off':''}" data-r="${ri}" data-t="${ti}"><div class="trait-top"><span>${t[0]}</span>
+        <div class="seg xs" role="group" aria-label="Send ${t[0]} to">${choices.map(c=>`<button data-route="${c}" aria-pressed="${t[2]===c}">${opts[c]}</button>`).join('')}</div></div>
+        <p contenteditable="true" spellcheck="false">${esc(t[1])}</p></div>`}).join('')}</div>`};
+    b.innerHTML=`<div class="bulk"><span>Each trait goes to <b style="color:var(--text-1)">Style</b>, to <b style="color:var(--text-1)">section tags</b>, or is turned off. Click a trait to edit it.</span></div>`+REFS.map(block).join('')+
+      `<div class="guard" style="margin-top:4px">${ic('info','sm')}<span>Names go to your local model only. They’re kept out of copy text unless you turn on <b>Keep artist names in output</b> in Settings.</span></div>`;
+    $$('.trait .seg button').forEach(btn=>btn.onclick=()=>{const tr=btn.closest('.trait');const ri=+tr.dataset.r,ti=+tr.dataset.t;REFS[ri].traits[ti][2]=btn.dataset.route;
+      tr.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===btn));tr.classList.toggle('off',btn.dataset.route==='off');
+      toast(btn.dataset.route==='off'?REFS[ri].traits[ti][0]+' turned off':REFS[ri].traits[ti][0]+' → '+opts[btn.dataset.route])});
+    $$('[data-save]').forEach(btn=>btn.onclick=()=>{REFS[+btn.dataset.save].src='saved';renderInspector();toast('Saved to Style DNA')});
+  } else {
+    b.innerHTML=`<div class="lab-intro"><b>Experimental.</b> Community techniques from r/SunoAI and testers. None are official, and some predate v6 — turn one on and Forge folds it into your output so you can A/B it.</div>`+
+      LAB.map((l,i)=>`<div class="labi ${l.s==='dead'?'dead':''}"><div class="body"><h5>${l.h}</h5><p>${l.p}</p><div class="tags">${l.t.map(t=>`<span class="lt">${t}</span>`).join('')}<span class="lt ${l.s}">${l.s==='dead'?'Likely dead':'Unverified'}</span></div></div>
+        ${l.s==='dead'?'':`<button class="toggle" role="switch" aria-checked="${state.labOn.includes(i)}" data-lab="${i}" aria-label="${l.h}"></button>`}</div>`).join('')+
+      `<div class="wild"><h5>Wild variant</h5><p>Same lyric, pushed sideways: an unexpected genre pairing and higher Weirdness for v6-wild. Opens as a second output set.</p><button class="btn">${ic('flask','sm')}Generate wild variant</button></div>`;
+    $$('[data-lab]').forEach(t=>t.onclick=()=>{const i=+t.dataset.lab;state.labOn=state.labOn.includes(i)?state.labOn.filter(x=>x!==i):[...state.labOn,i];store.set('labOn',state.labOn);
+      t.setAttribute('aria-checked',state.labOn.includes(i));$('#labBadge').textContent=state.labOn.length;$('#labBadge').className='badge'+(state.labOn.length?'':' mute');
+      toast(state.labOn.includes(i)?'Applied to output':'Removed from output')});
+  }
+}
+
+/* ---------- wiring ---------- */
+const FIELD={title:'#c-title [data-field]',style:'#c-style [data-field]',excl:'#c-excl [data-field]',lyr:'#c-lyr [data-field]'};
+const LIMIT={title:80,style:1000,excl:1000,lyr:3000};
+function textOf(id){
+  if(id==='gen'){const v=x=>$(x)?.value;return `Model: ${$('#sunoModel [aria-pressed=true]').dataset.m} | Weirdness: ${v('#gW')}% | Style Influence: ${v('#gS')}% | Vocal: Male | Instrumental: Off | Variety: Off | Max Mode: Off`}
+  if(id==='edit')return $$('#c-edit .edit p').map(p=>'• '+p.innerText.trim()).join('\n');
+  const el=$(FIELD[id]);if(!el)return '';
+  if(id==='lyr')return [...el.querySelectorAll('.ln')].map((l,i)=>(l.classList.contains('sec')?'\n':'')+l.innerText).join('\n').trim();
+  return el.innerText.trim();
+}
+function updateMeters(){
+  Object.keys(LIMIT).forEach(id=>{const m=$(`[data-meter="${id}"]`);if(!m)return;const n=textOf(id).length,lim=LIMIT[id];
+    m.querySelector('span').textContent=`${n.toLocaleString()} / ${lim.toLocaleString()}`;m.querySelector('i').style.width=Math.min(n/lim*100,100)+'%';m.classList.toggle('warn',n>lim*.9)});
+  if($(FIELD.style))$('#sbTotals').textContent=`Style ${textOf('style').length}/1000 · Lyrics ${textOf('lyr').length.toLocaleString()}/3000`;
+}
+function copy(text,btn,label='Copied'){
+  const done=()=>{toast(label);if(btn){btn.classList.add('done');const sp=btn.querySelector('span');const u=btn.querySelector('use');const old=sp?.textContent;u&&u.setAttribute('href','#i-check');if(sp)sp.textContent='Copied';
+    setTimeout(()=>{btn.classList.remove('done');u&&u.setAttribute('href','#i-copy');if(sp)sp.textContent=old},1300)}};
+  (navigator.clipboard?.writeText(text)||Promise.reject()).then(done).catch(()=>{const t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}t.remove();done()});
+}
+function wireCanvas(){
+  $$('[data-copy]').forEach(b=>b.onclick=()=>copy(textOf(b.dataset.copy),b,b.title.replace(/^Copy (.*) \(.*/,'$1 copied')));
+  $$('[data-copyline]').forEach(b=>b.onclick=()=>copy(b.parentElement.querySelector('p').innerText,b,'Edit prompt copied'));
+  $$('[data-field]').forEach(e=>e.addEventListener('input',updateMeters));
+  $$('.alts button').forEach(b=>b.onclick=()=>{$(FIELD.title).textContent=b.textContent;updateMeters();toast('Title swapped')});
+  $$('input[type=range]').forEach(r=>r.oninput=()=>{r.style.setProperty('--p',r.value+'%');$('#'+r.id+'V').textContent=r.value+'%'});
+  $$('#canvas .toggle').forEach(t=>t.onclick=()=>t.setAttribute('aria-checked',t.getAttribute('aria-checked')!=='true'));
+  $$('#canvas .seg').forEach(segWire);
+  $$('[data-cfg]').forEach(b=>b.onclick=e=>{e.stopPropagation();openCfg(b)});
+  if($('#keepNames'))$('#keepNames').onclick=()=>{openSettings();setTimeout(()=>$('#setKeepNames')?.scrollIntoView({block:'center',behavior:'smooth'}),320)};
+  $$('.rail a').forEach(a=>a.onclick=e=>{e.preventDefault();$(a.getAttribute('href')).scrollIntoView({behavior:'smooth',block:'start'})});
+  if($('#howFix')){$('#howFix').onclick=()=>$('#fixBox').classList.toggle('open');$('#retry').onclick=()=>runAnalyze();
+    $('#copyFix').onclick=e=>copy('setx OLLAMA_ORIGINS "*"',null,'Command copied');$('#diag').onclick=()=>copy('Suno Forge mockup 0.1 | Ollama http://localhost:11434 | GET /api/ps → network error (TypeError: Failed to fetch) | origin: file://',null,'Diagnostics copied')}
+  updateMeters();
+}
+function segWire(s){s.querySelectorAll('button').forEach(b=>b.onclick=()=>{s.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));if(s.id==='sunoModel')toast('Targeting '+b.dataset.m)})}
+
+/* ---------- popovers ---------- */
+let popEl=null;
+function closePop(){popEl?.remove();popEl=null}
+function placePop(el,anchor,alignRight=true){document.body.appendChild(el);const r=anchor.getBoundingClientRect();el.style.top=(r.bottom+6)+'px';
+  if(alignRight)el.style.left=Math.max(8,r.right-el.offsetWidth)+'px';else el.style.left=r.left+'px';
+  if(r.bottom+6+el.offsetHeight>innerHeight-8){el.style.top=Math.max(8,r.top-6-el.offsetHeight)+'px';el.style.transformOrigin='bottom right'}popEl=el}
+const CFG={
+  title:`<div class="mh">Title</div><div class="row">Max length<input class="mini-in num" value="80"></div><div class="row">Suggest alternatives<button class="toggle" role="switch" aria-checked="true"></button></div><div class="row">Use working title if given<button class="toggle" role="switch" aria-checked="true"></button></div>`,
+  style:`<div class="mh">Formula order · drag to reorder</div><div class="order">${['Genre','Era','Mood','Instruments','Vocal','Production','Tempo'].map((x,i)=>`<div><i>${i+1}</i>${x}</div>`).join('')}</div>
+    <div class="hr"></div><div class="row">Character limit<input class="mini-in num" value="1000"></div><div class="row">Separator<select class="mini-in" style="width:96px;text-align:left"><option>Comma</option><option>Pipe</option><option>Sentence</option></select></div>
+    <div class="row">Include BPM<button class="toggle" role="switch" aria-checked="true"></button></div><div class="row">Max instruments<input class="mini-in num" value="3"></div>`,
+  excl:`<div class="mh">Exclude Styles</div><div class="row">Always exclude<input class="mini-in" style="width:130px;text-align:left" value="autotune"></div><div class="row">Pull negatives from direction<button class="toggle" role="switch" aria-checked="true"></button></div><div class="row">Character limit<input class="mini-in num" value="1000"></div>`,
+  lyr:`<div class="mh">Lyrics</div><div class="row">Tag case<select class="mini-in" style="width:110px;text-align:left"><option>[Verse 1]</option><option>[VERSE 1]</option></select></div>
+    <div class="row">Number verses<button class="toggle" role="switch" aria-checked="true"></button></div><div class="row">Add delivery cues to tags<button class="toggle" role="switch" aria-checked="true"></button></div>
+    <div class="row">Add [Intro] / [End]<button class="toggle" role="switch" aria-checked="true"></button></div><div class="row">Split lines over<input class="mini-in num" value="12"> syl</div><div class="row">Character limit<input class="mini-in num" value="3000"></div>`,
+  gen:`<div class="mh">Generation</div><div class="row">Let model set sliders<button class="toggle" role="switch" aria-checked="true"></button></div><div class="row">Copy format<select class="mini-in" style="width:96px;text-align:left"><option>One line</option><option>List</option></select></div>`,
+  edit:`<div class="mh">Edit prompts</div><div class="row">How many<input class="mini-in num" value="4"></div><div class="row">Include lyric swaps<button class="toggle" role="switch" aria-checked="true"></button></div><div class="row">Bullet when copying<button class="toggle" role="switch" aria-checked="true"></button></div>`
+};
+function openCfg(btn){closePop();const el=document.createElement('div');el.className='pop';el.style.width='280px';el.innerHTML=CFG[btn.dataset.cfg];placePop(el,btn);
+  el.querySelectorAll('.toggle').forEach(t=>t.onclick=()=>t.setAttribute('aria-checked',t.getAttribute('aria-checked')!=='true'));el.onclick=e=>e.stopPropagation()}
+$('#ollamaPill').onclick=e=>{e.stopPropagation();if(popEl){closePop();return}const el=document.createElement('div');el.className='pop';
+  el.innerHTML=`<div class="mh">Analysis model</div><button class="mi">${ic('check','sm')}Use currently loaded<small>qwen3:14b</small></button><div class="hr"></div><div class="mh">Installed</div>
+  ${['qwen3:14b','llama3.1:8b','gemma3:12b','mistral-nemo:12b'].map(m=>`<button class="mi" data-m="${m}"><span style="width:14px"></span>${m}</button>`).join('')}<div class="hr"></div>
+  <button class="mi">${ic('refresh','sm')}Re-check Ollama</button>`;placePop(el,$('#ollamaPill'));
+  el.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{$('#olName').textContent=b.dataset.m;$('#olMeta').textContent='pinned';closePop();toast('Analysis model: '+b.dataset.m)})};
+document.addEventListener('click',closePop);
+
+/* ---------- states & analyze flow ---------- */
+const STEPS=[['Reading 34 lines…','Parsed 34 lines into 7 sections'],['Running Suno rule checks…','Rule checks: 4 issues'],['Decoding 2 sound references…','Bruce Springsteen (saved DNA) · Americana decoded'],['Asking qwen3:14b for style tags…','Style tags and title ideas ready'],['Writing v6 edit prompts…','4 edit prompts written']];
+let loadStep=0,loadTimer=null;
+function setView(v){state.view=v;store.set('view',v);$$('#stateSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===v));
+  const err=v==='error',busy=v==='loading';
+  ['#olDot','#sbDot'].forEach(d=>$(d).className='dot'+(err?' danger':busy?' warn busy':''));
+  $('#olMeta').textContent=err?'offline':busy?'thinking…':'loaded';
+  $('#sbOl').textContent=err?'Ollama unreachable · rule-based mode':'Ollama · localhost:11434';
+  $('#sbLast').textContent=v==='empty'?'Nothing analyzed yet':busy?'Analyzing…':'Analyzed 8:41 PM · 2.3 s';
+  if(v==='empty')$('#sbTotals').textContent='Style 0/1000 · Lyrics 0/3000';
+  if(v==='empty'){$('#lyricsIn').value='';}else if(!$('#lyricsIn').value)$('#lyricsIn').value=RAW;
+  syncSource();renderCanvas();renderInspector();
+}
+function runAnalyze(){if(!$('#lyricsIn').value.trim()){toast('Paste some lyrics first');$('#lyricsIn').focus();return}
+  clearInterval(loadTimer);loadStep=0;setView('loading');
+  loadTimer=setInterval(()=>{loadStep++;if(loadStep>=STEPS.length){clearInterval(loadTimer);state.dismissed=[];setView('ready');toast('Analysis complete');return}renderInspector()},600)}
+$('#analyze').onclick=runAnalyze;
+$$('#stateSeg button').forEach(b=>b.onclick=()=>{clearInterval(loadTimer);loadStep=b.dataset.s==='loading'?3:0;state.dismissed=[];setView(b.dataset.s)});
+$$('.tab').forEach(t=>t.onclick=()=>{state.tab=t.dataset.tab;store.set('tab',state.tab);renderInspector()});
+
+/* ---------- source dock ---------- */
+function syncSource(){const v=$('#lyricsIn').value,lines=v.split('\n').filter(l=>l.trim());
+  const secs=lines.filter(l=>/^(verse|chorus|bridge|outro|intro|pre-?chorus|hook)\b/i.test(l.trim())).length;
+  $('#inCount').textContent=lines.length+' lines';$('#ftWords').textContent=(v.match(/\S+/g)||[]).length;$('#ftSecs').textContent=secs;$('#ftChars').textContent=v.length.toLocaleString()}
+$('#lyricsIn').addEventListener('input',syncSource);
+$('#clearBtn').onclick=()=>{setView('empty')};
+$('#pasteBtn').onclick=async()=>{try{const t=await navigator.clipboard.readText();if(t){$('#lyricsIn').value=t;syncSource();toast('Pasted · press Ctrl+Enter to analyze')}else throw 0}catch(e){$('#lyricsIn').focus();toast('Press Ctrl+V to paste')}};
+function renderChips(){const h=store.get('hints',HINTS);$('#hintChips').innerHTML=h.map((x,i)=>`<span class="chip">${esc(x)}<span class="x" data-rm="${i}" role="button" aria-label="Remove ${esc(x)}">${ic('x','sm')}</span></span>`).join('')+`<button class="chip add">${ic('plus','sm')}Add</button>`;
+  $$('[data-rm]').forEach(x=>x.onclick=()=>{const a=store.get('hints',HINTS).filter((_,i)=>i!=x.dataset.rm);store.set('hints',a);renderChips()});
+  $('.chip.add').onclick=()=>{const v=prompt('Add a direction (genre, mood, reference):');if(v){store.set('hints',[...store.get('hints',HINTS),v]);renderChips()}}}
+
+function renderRefs(){const el=$('#refs');if(!el)return;
+  el.innerHTML=REFS.map((r,i)=>`<div class="ref"><span class="rk ${r.type==='Style'?'sty':''}">${r.type}</span><b title="${esc(r.name)}">${esc(r.name)}</b><span class="pct num">${r.w}%</span><span class="x" data-rref="${i}" role="button" aria-label="Remove ${esc(r.name)}">${ic('x','sm')}</span></div>`).join('')+
+   (REFS.length===2?`<div class="blend"><span>${esc(REFS[0].name.split(' ').pop())}</span><input type="range" id="blendR" min="0" max="100" value="${REFS[0].w}" style="--p:${REFS[0].w}%" aria-label="Reference blend"><span>${esc(REFS[1].name)}</span></div>`:'');
+  $$('[data-rref]').forEach(x=>x.onclick=()=>{REFS.splice(+x.dataset.rref,1);if(REFS.length===1)REFS[0].w=100;renderRefs();$('#refBadge').textContent=REFS.length;toast('Reference removed')});
+  const br=$('#blendR');if(br)br.oninput=()=>{REFS[0].w=+br.value;REFS[1].w=100-br.value;br.style.setProperty('--p',br.value+'%');$$('#refs .pct').forEach((p,i)=>p.textContent=REFS[i].w+'%')};
+}
+$('#refAdd').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.value.trim()){const n=e.target.value.trim();const isArtist=/^[A-Z]/.test(n)&&n.split(' ').length<=4&&!/(rock|pop|jazz|folk|soul|wave|core|hop|americana|country|metal|punk|house|techno)/i.test(n);
+  REFS.forEach(r=>r.w=Math.round(r.w*0.8));REFS.push({name:n,type:isArtist?'Artist':'Style',w:REFS.length?20:100,src:'model',traits:[['Genre & era','Decoding…','style']]});e.target.value='';renderRefs();$('#refBadge').textContent=REFS.length;toast(`${n} added · decodes on next Analyze`)}});
+
+/* ---------- docks: collapse + resize ---------- */
+const app=$('#app');
+function applyDocks(){app.classList.toggle('left-collapsed',store.get('lc',false));app.classList.toggle('right-collapsed',store.get('rc',false));
+  document.documentElement.style.setProperty('--left-w',store.get('lw',340)+'px');document.documentElement.style.setProperty('--right-w',store.get('rw',372)+'px')}
+$('#tglLeft').onclick=()=>{store.set('lc',!store.get('lc',false));applyDocks()};
+$('#tglRight').onclick=()=>{if(innerWidth<=1180){app.classList.toggle('right-open');return}store.set('rc',!store.get('rc',false));applyDocks()};
+$$('.resizer').forEach(h=>h.onpointerdown=e=>{const side=h.dataset.side;app.classList.add('dragging');h.setPointerCapture(e.pointerId);
+  h.onpointermove=m=>{const w=side==='left'?m.clientX:window.innerWidth-m.clientX;const c=Math.max(260,Math.min(520,w));document.documentElement.style.setProperty(side==='left'?'--left-w':'--right-w',c+'px');store.set(side==='left'?'lw':'rw',c)};
+  h.onpointerup=()=>{app.classList.remove('dragging');h.onpointermove=null}});
+
+/* ---------- settings ---------- */
+const ACCENTS={Lagoon:'#3FC1B0',Brass:'#D4A64A',Ember:'#F07A5A',Cobalt:'#6E95FF'};
+const ACCENT_LIGHT={'#3FC1B0':'#0b7366','#D4A64A':'#875f0c','#F07A5A':'#b0432a','#6E95FF':'#2f5bd3'};
+function srow(t,d,ctl){return `<div class="srow"><div class="t"><b>${t}</b><span>${d}</span></div>${ctl}</div>`}
+function renderSettings(){
+  const sel=(o,v,id='')=>`<select ${id?`id="${id}"`:''}>${o.map(x=>`<option ${x===v?'selected':''}>${x}</option>`).join('')}</select>`;
+  const tg=on=>`<button class="toggle" role="switch" aria-checked="${on}"></button>`;
+  $('#settingsBody').innerHTML=`
+  <div class="group"><h6>Appearance</h6><div class="inset">
+    ${srow('Theme','Graphite and Kammer are dark; Paper is light.',sel(['Graphite','Paper','Kammer'],state.theme[0].toUpperCase()+state.theme.slice(1),'setTheme'))}
+    ${srow('Accent','Used for buttons, metatags and focus rings. Pick one.',`<div class="swatches">${Object.entries(ACCENTS).map(([n,c])=>`<button class="sw" title="${n}" aria-label="${n}" data-acc="${c}" style="background:${c}" aria-pressed="${(state.accent||'')===c}"></button>`).join('')}</div>`)}
+    ${srow('Text size','Scales the whole interface.',`<input type="number" id="setFs" min="12" max="18" value="${state.fs}" style="width:64px"> <span style="color:var(--text-3);font-size:12px">px</span>`)}
+  </div></div>
+  <div class="group"><h6>Ollama</h6><div class="inset">
+    ${srow('Address','Where Ollama is listening.','<input type="text" value="http://localhost:11434">')}
+    ${srow('Model','“Currently loaded” follows whatever you load in Ollama.',sel(['Currently loaded','qwen3:14b','llama3.1:8b','gemma3:12b'],'Currently loaded'))}
+    ${srow('Creativity','Higher gives looser style ideas. 0.0 – 1.5.','<input type="number" value="0.7" step="0.1" style="width:64px">')}
+    ${srow('Timeout','Give up and fall back to rules after this long.','<input type="number" value="60" style="width:64px"> <span style="color:var(--text-3);font-size:12px">sec</span>')}
+    <div class="srow" style="display:block"><div class="t"><b>Analysis instructions</b><span>The prompt Forge sends with your lyrics. Edit freely; reset restores the default.</span></div>
+      <textarea class="well">You are a Suno v6 prompt engineer. Given raw lyrics and direction, return JSON with: title, 3 alt titles, style (genre→era→mood→2–3 instruments→vocal→production→tempo, ≤1000 chars, no artist names, no negatives), exclude, section tags with short delivery cues, slider values with one-line reasons, and 4 v6 edit prompts.</textarea></div>
+  </div></div>
+  <div class="group"><h6>Suno</h6><div class="inset">
+    ${srow('Default model','Preselected in the toolbar.',sel(['v6','v6-wild','v6-mini'],'v6'))}
+    ${srow('Style limit','Characters. Suno cuts off silently past this.','<input type="number" value="1000" style="width:72px">')}
+    ${srow('Lyrics limit','Characters.','<input type="number" value="3000" style="width:72px">')}
+    ${srow('Analyze on paste','Run automatically when you paste lyrics.',tg(true))}
+    ${srow('Keep artist names in output','Off by default, because Suno ignores or rejects names. Names always go to your model.','<button class="toggle" role="switch" id="setKeepNames" aria-checked="'+store.get('keepNames',false)+'"></button>')}
+    ${srow('Reference blend','How strongly references shape Style versus your direction chips.','<input type="number" value="60" style="width:64px"> <span style="color:var(--text-3);font-size:12px">%</span>')}
+  </div></div>
+  <div class="group"><h6>Libraries</h6><div class="inset">
+    ${srow('Genres','214 entries · used for suggestions and spellcheck.','<button class="btn" style="height:28px">Edit</button>')}
+    ${srow('Instruments','168 entries','<button class="btn" style="height:28px">Edit</button>')}
+    ${srow('Vocal descriptors','92 entries','<button class="btn" style="height:28px">Edit</button>')}
+    ${srow('Section tags','41 entries · [Intro], [Pre-Chorus], [Drop]…','<button class="btn" style="height:28px">Edit</button>')}
+    ${srow('Style DNA','12 saved references · decoded once, work offline.','<button class="btn" style="height:28px">Edit</button>')}
+    ${srow('Lab techniques','9 entries · add your own experiments.','<button class="btn" style="height:28px">Edit</button>')}
+  </div></div>
+  <div class="group"><h6>Copy</h6><div class="inset">
+    ${srow('Copy all format','How sections are joined.',sel(['Labeled blocks','Raw, blank line between'],'Labeled blocks'))}
+    ${srow('Include in Copy all','Edit prompts are left out by default.','<span style="font-size:12px;color:var(--text-3)">Lyrics · Style · Exclude · Generation · Title</span>')}
+  </div></div>
+  <details class="group"><summary style="cursor:pointer;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);margin-left:2px">Advanced</summary><div class="inset" style="margin-top:8px">
+    ${srow('Reset all settings','Restores every default. Your lyrics are kept.','<button class="btn" style="height:28px;color:var(--danger)">Reset…</button>')}
+  </div></details>`;
+  $('#setTheme').onchange=e=>{setTheme(e.target.value.toLowerCase())};
+  $$('[data-acc]').forEach(b=>b.onclick=()=>{state.accent=b.dataset.acc;store.set('accent',state.accent);applyAccent();$$('[data-acc]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+  $('#setFs').oninput=e=>{state.fs=+e.target.value;store.set('fs',state.fs);document.documentElement.style.setProperty('--fs-base',state.fs+'px')};
+  $$('#settingsBody .toggle').forEach(t=>t.onclick=()=>{const v=t.getAttribute('aria-checked')!=='true';t.setAttribute('aria-checked',v);if(t.id==='setKeepNames'){store.set('keepNames',v);toast(v?'Artist names will appear in output':'Artist names kept out of output')}});
+}
+function setTheme(t){state.theme=t;store.set('theme',t);document.documentElement.dataset.theme=t;applyAccent()}
+function applyAccent(){const r=document.documentElement.style;if(state.accent){const light=state.theme==='paper';r.setProperty('--accent',light?ACCENT_LIGHT[state.accent]:state.accent);r.setProperty('--on-accent',light?'#fff':'#111')}else{r.removeProperty('--accent');r.removeProperty('--on-accent')}}
+function openSettings(){renderSettings();$('#drawer').classList.add('open');$('#drawer').setAttribute('aria-hidden','false');$('#scrim').classList.add('open');setTimeout(()=>$('#closeSettings').focus(),50)}
+function closeSettings(){$('#drawer').classList.remove('open');$('#drawer').setAttribute('aria-hidden','true');$('#scrim').classList.remove('open')}
+$('#openSettings').onclick=openSettings;$('#closeSettings').onclick=closeSettings;$('#scrim').onclick=closeSettings;
+$('#exportCfg').onclick=()=>toast('Saved suno-forge-settings.json');
+
+/* ---------- copy all ---------- */
+$('#copyAll').onclick=()=>{if(!$(FIELD.style)){toast('Nothing to copy yet');return}
+  copy(`LYRICS\n${textOf('lyr')}\n\nSTYLE OF MUSIC\n${textOf('style')}\n\nEXCLUDE STYLES\n${textOf('excl')}\n\nGENERATION\n${textOf('gen')}\n\nTITLE\n${textOf('title')}`,$('#copyAll'),'All sections copied')};
+
+/* ---------- keyboard ---------- */
+$('#openKeys').onclick=()=>$('#keysModal').classList.add('open');
+$('#keysModal').onclick=e=>{if(e.target.id==='keysModal')e.target.classList.remove('open')};
+document.addEventListener('keydown',e=>{
+  const typing=/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||e.target.isContentEditable;
+  if(e.key==='Escape'){closePop();closeSettings();$('#keysModal').classList.remove('open');if(state.view==='loading'){clearInterval(loadTimer);setView('ready');toast('Analysis cancelled')}return}
+  if(e.ctrlKey&&e.key==='Enter'){e.preventDefault();runAnalyze();return}
+  if(e.ctrlKey&&e.shiftKey&&e.key.toLowerCase()==='c'){e.preventDefault();$('#copyAll').click();return}
+  if(e.ctrlKey&&e.key===','){e.preventDefault();openSettings();return}
+  if(e.ctrlKey&&e.key==='['){e.preventDefault();$('#tglLeft').click();return}
+  if(e.ctrlKey&&e.key===']'){e.preventDefault();$('#tglRight').click();return}
+  if(e.ctrlKey&&['1','2','3','4'].includes(e.key)){e.preventDefault();state.tab=['analysis','suggest','refs','lab'][+e.key-1];renderInspector();return}
+  if(e.altKey&&/^[1-6]$/.test(e.key)){e.preventDefault();const id=['lyr','style','excl','gen','title','edit'][+e.key-1];$(`[data-copy="${id}"]`)?.click();return}
+  if(!typing&&e.key==='?'){$('#keysModal').classList.add('open')}
+});
+
+/* ---------- toast ---------- */
+let tt;function toast(m){$('#toastTx').textContent=m;$('#toast').classList.add('show');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('show'),1600)}
+
+/* ---------- boot (splash with real-feeling steps) ---------- */
+(function boot(){
+  document.documentElement.dataset.theme=state.theme;applyAccent();document.documentElement.style.setProperty('--fs-base',state.fs+'px');
+  applyDocks();renderChips();renderRefs();segWire($('#sunoModel'));
+  const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const seq=[['Loading your settings…',25],['Checking Ollama at localhost:11434…',60],['Found qwen3:14b — loaded and ready',100]];
+  let i=0;const tick=()=>{if(i<seq.length){$('#splashSt').textContent=seq[i][0];$('#splashBar').style.width=seq[i][1]+'%';i++;setTimeout(tick,rm?60:340)}
+    else{$('#splash').classList.add('out');setTimeout(()=>$('#splash').remove(),420)}};
+  tick();setView(state.view==='loading'?'ready':state.view);
+})();
+</script>
+</body>
+</html>

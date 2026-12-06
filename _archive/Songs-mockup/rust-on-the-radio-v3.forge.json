@@ -1,0 +1,525 @@
+{
+  "forge": "1c",
+  "kind": "song",
+  "name": "Rust on the Radio",
+  "ver": 3,
+  "saved": "Nov 14, 9:41 PM",
+  "state": {
+    "lyricsRaw": "Verse\nDashboard glow and a two-lane prayer\nMile marker ninety, nobody there\nYour old cassette with the label peeled\nStill singing truths that the highway sealed\n\nChorus\nThere's rust on the radio\nStatic where your voice used to go\nI keep the dial on a station that died\nRust on the radio, riding passenger side\n\nVerse\nGas station coffee and a borrowed coat in the middle of November when the wind came off the coast\nEvery exit sign is spelling out your name\nThe headlights cut the dark but the dark stays the same\n\nChorus\nThere's rust on the radio\nStatic where your voice used to go\nI keep the dial on a station that died\nRust on the radio, riding passenger side\n\nBridge\n(fading out) turn it up, turn it up\nLet the crackle fill the cab\nIf I can't hear you singing\nI'll take the static that I have\n\nChorus\nThere's rust on the radio\nStatic where your voice used to go\nI keep the dial on a station that died\nRust on the radio, riding passenger side\n\nOutro\nRust on the radio",
+    "title": "Rust on the Radio",
+    "hints": [
+      "heartland rock",
+      "no autotune",
+      "driving",
+      "late-night"
+    ],
+    "model": "v6",
+    "refs": [
+      {
+        "name": "Bruce Springsteen",
+        "type": "Artist",
+        "w": 70,
+        "src": "saved",
+        "traits": [
+          [
+            "Genre & era",
+            "Heartland rock, late-1970s to mid-80s",
+            "style"
+          ],
+          [
+            "Tempo feel",
+            "Driving straight eighths, mid-tempo, 110–125 BPM",
+            "style"
+          ],
+          [
+            "Vocal",
+            "Raspy, strained baritone; shouted climaxes; storyteller narrator",
+            "style"
+          ],
+          [
+            "Delivery shifts",
+            "Half-spoken verses that open up into a belted chorus",
+            "tags"
+          ],
+          [
+            "Signature instruments",
+            "Hammond organ, glockenspiel, jangling electric guitars, tenor sax solos, harmonica",
+            "style"
+          ],
+          [
+            "Production",
+            "Big live room drums, wall-of-sound layering",
+            "style"
+          ],
+          [
+            "Structure habits",
+            "Harmonica or organ intro, sax break before the last chorus, long gang-vocal outro",
+            "tags"
+          ],
+          [
+            "Lyrical devices",
+            "Cars, highways and hometowns; named characters; escape-or-stay tension",
+            "ideas"
+          ]
+        ]
+      },
+      {
+        "name": "Americana",
+        "type": "Style",
+        "w": 30,
+        "src": "model",
+        "traits": [
+          [
+            "Texture",
+            "Pedal steel swells, acoustic rhythm guitar under the band",
+            "style"
+          ],
+          [
+            "Vocal colour",
+            "A little twang on held vowels",
+            "off"
+          ],
+          [
+            "Structure habits",
+            "Stripped, near-acoustic bridge",
+            "tags"
+          ]
+        ]
+      }
+    ],
+    "vocal": {
+      "gender": "Male",
+      "timbre": [
+        "raspy",
+        "strained"
+      ],
+      "register": "Baritone",
+      "delivery": [
+        "storyteller"
+      ],
+      "emotion": [
+        "yearning"
+      ],
+      "region": [
+        "heartland phrasing"
+      ],
+      "texture": [
+        "doubled chorus vocals"
+      ],
+      "duet": false,
+      "leadB": "Female",
+      "sunoVoice": false,
+      "map": {
+        "v1": {
+          "lead": "A",
+          "cue": "—",
+          "bv": false
+        },
+        "c1": {
+          "lead": "A",
+          "cue": "—",
+          "bv": true
+        },
+        "v2": {
+          "lead": "A",
+          "cue": "half-spoken",
+          "bv": false
+        },
+        "c2": {
+          "lead": "A",
+          "cue": "—",
+          "bv": true
+        },
+        "br": {
+          "lead": "A",
+          "cue": "close-mic",
+          "bv": false
+        },
+        "fc": {
+          "lead": "A",
+          "cue": "belted",
+          "bv": true
+        },
+        "ou": {
+          "lead": "A",
+          "cue": "gang vocals",
+          "bv": false
+        }
+      }
+    },
+    "space": {
+      "width": "Wide",
+      "depth": "Room",
+      "move": [],
+      "inStyle": true,
+      "stage": {
+        "lead": [
+          2,
+          0
+        ],
+        "bgv": [
+          2,
+          1
+        ],
+        "kick": [
+          2,
+          1
+        ],
+        "bass": [
+          2,
+          1
+        ],
+        "snare": [
+          2,
+          1
+        ],
+        "gtr1": [
+          0,
+          1
+        ],
+        "gtr2": [
+          4,
+          1
+        ],
+        "organ": [
+          1,
+          2
+        ],
+        "glock": [
+          3,
+          0
+        ],
+        "sax": [
+          3,
+          1
+        ],
+        "steel": [
+          1,
+          1
+        ]
+      }
+    },
+    "gen": {
+      "weird": 40,
+      "style": 75,
+      "variety": 0,
+      "max": false,
+      "dur": "Auto",
+      "durVal": "3:20",
+      "taste": false
+    },
+    "lab": [],
+    "undone": [],
+    "pins": {},
+    "manual": {},
+    "persona": {
+      "id": "p-heartland",
+      "ver": 3
+    },
+    "song": {
+      "id": "s-rust",
+      "name": "Rust on the Radio",
+      "ver": 3
+    }
+  },
+  "outputs": {
+    "slots": [
+      [
+        "Genre",
+        "Heartland rock",
+        0
+      ],
+      [
+        "Era",
+        "late-1970s to 80s",
+        1
+      ],
+      [
+        "Mood",
+        "melancholic yet driving",
+        0
+      ],
+      [
+        "Instr",
+        "jangling electric guitar, Hammond organ, glockenspiel accents",
+        1
+      ],
+      [
+        "Texture",
+        "pedal steel swells",
+        1
+      ],
+      [
+        "Vocal",
+        "raspy, strained male baritone, storyteller delivery, yearning, heartland phrasing, doubled chorus vocals, shouted climaxes",
+        1
+      ],
+      [
+        "Prod",
+        "big live-room drums, wall-of-sound layering",
+        1
+      ],
+      [
+        "Space",
+        "wide stereo image, live room ambience",
+        0
+      ],
+      [
+        "Tempo",
+        "116 BPM",
+        1
+      ]
+    ],
+    "style": "Heartland rock, late-1970s to 80s, melancholic yet driving, jangling electric guitar, Hammond organ, glockenspiel accents, pedal steel swells, raspy, strained male baritone, storyteller delivery, yearning, heartland phrasing, doubled chorus vocals, shouted climaxes, big live-room drums, wall-of-sound layering, wide stereo image, live room ambience, 116 BPM",
+    "excl": "autotune, glossy pop production, EDM drops, female lead vocals",
+    "lines": [
+      {
+        "t": "[Intro: harmonica, organ swell]",
+        "tag": 1,
+        "ref": 1
+      },
+      {
+        "t": "[Verse 1]",
+        "tag": 1,
+        "ref": 0,
+        "chg": 0
+      },
+      {
+        "t": "Dashboard glow and a two-lane prayer",
+        "chg": 0
+      },
+      {
+        "t": "Mile marker ninety, nobody there",
+        "chg": 0
+      },
+      {
+        "t": "Your old cassette with the label peeled",
+        "chg": 0
+      },
+      {
+        "t": "Still singing truths that the highway sealed",
+        "chg": 0
+      },
+      {
+        "t": "[Chorus]",
+        "tag": 1,
+        "ref": 0,
+        "chg": 0
+      },
+      {
+        "t": "There's rust on the radio",
+        "chg": 0
+      },
+      {
+        "t": "Static where your voice used to go",
+        "chg": 0
+      },
+      {
+        "t": "I keep the dial on a station that died",
+        "chg": 0
+      },
+      {
+        "t": "Rust on the radio, riding passenger side (passenger side)",
+        "chg": 0
+      },
+      {
+        "t": "[Verse 2: half-spoken]",
+        "tag": 1,
+        "ref": 0,
+        "chg": 0
+      },
+      {
+        "t": "Gas station coffee, a borrowed coat",
+        "chg": 1
+      },
+      {
+        "t": "Mid-November, wind off the coast",
+        "chg": 1
+      },
+      {
+        "t": "Every exit sign is spelling out your name",
+        "chg": 0
+      },
+      {
+        "t": "The headlights cut the dark, but the dark stays the same",
+        "chg": 0
+      },
+      {
+        "t": "[Chorus]",
+        "tag": 1,
+        "ref": 0,
+        "chg": 0
+      },
+      {
+        "t": "There's rust on the radio",
+        "chg": 0
+      },
+      {
+        "t": "Static where your voice used to go",
+        "chg": 0
+      },
+      {
+        "t": "I keep the dial on a station that died",
+        "chg": 0
+      },
+      {
+        "t": "Rust on the radio, riding passenger side (passenger side)",
+        "chg": 0
+      },
+      {
+        "t": "[Bridge: close-mic, stripped, near-acoustic, fading]",
+        "tag": 1,
+        "ref": 1,
+        "chg": 1
+      },
+      {
+        "t": "Turn it up, turn it up",
+        "chg": 0
+      },
+      {
+        "t": "Let the crackle fill the cab",
+        "chg": 0
+      },
+      {
+        "t": "If I can't hear you singing",
+        "chg": 0
+      },
+      {
+        "t": "I'll take the static that I have",
+        "chg": 0
+      },
+      {
+        "t": "[Instrumental: tenor sax solo]",
+        "tag": 1,
+        "ref": 1
+      },
+      {
+        "t": "[Final Chorus: belted, full band, key lift]",
+        "tag": 1,
+        "ref": 0,
+        "chg": 1
+      },
+      {
+        "t": "There's rust on the radio",
+        "chg": 0
+      },
+      {
+        "t": "Static where your voice used to go",
+        "chg": 0
+      },
+      {
+        "t": "I keep the dial on a station that died",
+        "chg": 0
+      },
+      {
+        "t": "Rust on the radio, riding passenger side (passenger side)",
+        "chg": 0
+      },
+      {
+        "t": "[Outro: gang vocals, long fade under radio static]",
+        "tag": 1,
+        "ref": 1
+      },
+      {
+        "t": "Rust on the radio",
+        "chg": 0
+      },
+      {
+        "t": "[End]",
+        "tag": 1
+      }
+    ],
+    "lyr": "[Intro: harmonica, organ swell]\n\n[Verse 1]\nDashboard glow and a two-lane prayer\nMile marker ninety, nobody there\nYour old cassette with the label peeled\nStill singing truths that the highway sealed\n\n[Chorus]\nThere's rust on the radio\nStatic where your voice used to go\nI keep the dial on a station that died\nRust on the radio, riding passenger side (passenger side)\n\n[Verse 2: half-spoken]\nGas station coffee, a borrowed coat\nMid-November, wind off the coast\nEvery exit sign is spelling out your name\nThe headlights cut the dark, but the dark stays the same\n\n[Chorus]\nThere's rust on the radio\nStatic where your voice used to go\nI keep the dial on a station that died\nRust on the radio, riding passenger side (passenger side)\n\n[Bridge: close-mic, stripped, near-acoustic, fading]\nTurn it up, turn it up\nLet the crackle fill the cab\nIf I can't hear you singing\nI'll take the static that I have\n\n[Instrumental: tenor sax solo]\n\n[Final Chorus: belted, full band, key lift]\nThere's rust on the radio\nStatic where your voice used to go\nI keep the dial on a station that died\nRust on the radio, riding passenger side (passenger side)\n\n[Outro: gang vocals, long fade under radio static]\nRust on the radio\n\n[End]",
+    "gen": "Model: v6 | Vocal Gender: Male | Weirdness: 40% | Style Influence: 75% | Variety: 0 | Duration: Auto | Max Mode: Off | My Taste: Off | Voice: none",
+    "vocal": "raspy, strained male baritone, storyteller delivery, yearning, heartland phrasing, doubled chorus vocals, shouted climaxes\n\nSECTION MAP\nVerse 1: —\nChorus: — + backing vocals\nVerse 2: half-spoken\nChorus: — + backing vocals\nBridge: close-mic\nFinal Chorus: belted + backing vocals\nOutro: gang vocals",
+    "mix": [
+      {
+        "n": "Lead vox",
+        "pan": 0,
+        "lvl": 0,
+        "rev": 8,
+        "row": "Front"
+      },
+      {
+        "n": "Backing vox",
+        "pan": 0,
+        "lvl": -3,
+        "rev": 22,
+        "row": "Mid"
+      },
+      {
+        "n": "Kick",
+        "pan": 0,
+        "lvl": -3,
+        "rev": 22,
+        "row": "Mid",
+        "warn": false
+      },
+      {
+        "n": "Bass",
+        "pan": 0,
+        "lvl": -3,
+        "rev": 22,
+        "row": "Mid",
+        "warn": false
+      },
+      {
+        "n": "Snare",
+        "pan": 0,
+        "lvl": -3,
+        "rev": 22,
+        "row": "Mid"
+      },
+      {
+        "n": "Gtr 1",
+        "pan": -100,
+        "lvl": -3,
+        "rev": 22,
+        "row": "Mid"
+      },
+      {
+        "n": "Gtr 2",
+        "pan": 100,
+        "lvl": -3,
+        "rev": 22,
+        "row": "Mid"
+      },
+      {
+        "n": "Organ",
+        "pan": -50,
+        "lvl": -6,
+        "rev": 40,
+        "row": "Back"
+      },
+      {
+        "n": "Glock",
+        "pan": 50,
+        "lvl": 0,
+        "rev": 8,
+        "row": "Front"
+      },
+      {
+        "n": "Sax",
+        "pan": 50,
+        "lvl": -3,
+        "rev": 22,
+        "row": "Mid"
+      },
+      {
+        "n": "Pedal steel",
+        "pan": -50,
+        "lvl": -3,
+        "rev": 22,
+        "row": "Mid"
+      }
+    ],
+    "mixNotes": [
+      "Bridge: lead vox reverb −10%, +1 dB",
+      "Final Chorus: backing vox spread to L50 / R50 (pan automation)",
+      "Outro: backing vox spread to L50 / R50 (pan automation)"
+    ],
+    "mixText": "MIX SHEET — Rust on the Radio\nStem | Pan | Level | Reverb send\nLead vox | C | 0 dB | 8%\nBacking vox | C | -3 dB | 22%\nKick | C | -3 dB | 22%\nBass | C | -3 dB | 22%\nSnare | C | -3 dB | 22%\nGtr 1 | L100 | -3 dB | 22%\nGtr 2 | R100 | -3 dB | 22%\nOrgan | L50 | -6 dB | 40%\nGlock | R50 | 0 dB | 8%\nSax | R50 | -3 dB | 22%\nPedal steel | L50 | -3 dB | 22%\n\nSECTION MOVES\nBridge: lead vox reverb −10%, +1 dB\nFinal Chorus: backing vox spread to L50 / R50 (pan automation)\nOutro: backing vox spread to L50 / R50 (pan automation)\n\nApply in Suno Studio (pan slider + pan automation) or DaVinci Resolve Fairlight.",
+    "title": "Rust on the Radio",
+    "edits": "• In the bridge, drop the drums to half-time and keep only organ and vocal, then bring the full band back on the final chorus.\n• Raise the final chorus by a whole step without changing the tempo.\n• Replace “Let the crackle fill the cab” with “Let the crackle fill the cab tonight” and keep the melody.\n• Fade the outro out under radio static over the last eight bars."
+  }
+}
